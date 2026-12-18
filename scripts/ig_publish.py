@@ -92,6 +92,7 @@ def publish_reel_binary(ig_id: str, token: str, mp4_path: Path, caption: str, is
         "upload_type": "resumable",
         "caption": caption,
         "share_to_feed": True,
+        "thumb_offset": 2000,
     }
     if is_ai_generated:
         body["is_ai_generated"] = True

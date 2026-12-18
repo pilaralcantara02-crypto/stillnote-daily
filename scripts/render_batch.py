@@ -194,7 +194,7 @@ def render_reel_mp4(bg_path: Path, overlay_path: Path, out_mp4: Path, duration: 
         f"zoompan=z='min(1.0+on*{zoom_step:.6f},1.045)':"
         f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
         f"d={total_frames}:s=1080x1920:fps={fps},format=rgba[bg];"
-        f"[1:v]format=rgba,fade=t=in:st=0:d=0.55:alpha=1[txt];"
+        f"[1:v]format=rgba[txt];"
         f"[bg][txt]overlay=0:0:shortest=1,format=yuv420p[v]"
     )
     cmd = [
