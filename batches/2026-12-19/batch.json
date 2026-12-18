@@ -1,0 +1,200 @@
+{
+  "batch_id": "2026-12-19",
+  "account": "@stillnote.daily",
+  "timezone": "America/Moncton",
+  "status": "approved",
+  "approved": true,
+  "approved_at": "2026-12-18T12:46:02.228790+00:00",
+  "items": [
+    {
+      "slot": 1,
+      "id": "slot1_morning_reel",
+      "scheduled_local": "2026-12-19T08:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll",
+      "pillar": "Morning Grounding",
+      "raw_image": "raw/slot1_morning_broll.jpg",
+      "text_anchor_y": 0.37,
+      "scrim_strength": 0.24,
+      "eyebrow": "MORNING REMINDER",
+      "lines": [
+        "you don't have to rush",
+        "into the noise today.",
+        "",
+        "begin slowly."
+      ],
+      "caption": "A quiet start still counts as progress. Take one slow breath before you open the rest of your day.\n\n#stillnotedaily #calmreminders #slowmorning #mindfulliving #quietmoments",
+      "audio_suggestion": "Soft morning piano or gentle warm room ambience (low volume, 10–15%)",
+      "rendered_files": {
+        "video_mp4": "rendered/slot1_morning_reel.mp4",
+        "preview_jpg": "rendered/slot1_morning_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 2,
+      "id": "slot2_micropause_reel",
+      "scheduled_local": "2026-12-19T11:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "minimalist_card",
+      "pillar": "Mid-Morning Micro-Pause",
+      "raw_image": "raw/slot2_pause_card.jpg",
+      "text_anchor_y": 0.44,
+      "scrim_strength": 0.22,
+      "eyebrow": "MICRO-PAUSE",
+      "lines": [
+        "unclench your jaw.",
+        "drop your shoulders.",
+        "",
+        "let your exhale be longer",
+        "than your inhale."
+      ],
+      "caption": "Ten quiet seconds is enough to come back to yourself.\n\n#stillnotedaily #micropause #nervoussystemreset #calmreminders #breathe",
+      "audio_suggestion": "Soft acoustic ambient pad or subtle rain/wind soundscape",
+      "rendered_files": {
+        "video_mp4": "rendered/slot2_micropause_reel.mp4",
+        "preview_jpg": "rendered/slot2_micropause_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 3,
+      "id": "slot3_afternoon_carousel",
+      "scheduled_local": "2026-12-19T14:30:00-04:00",
+      "format": "carousel_4x5",
+      "visual_type": "carousel_5_slides",
+      "pillar": "Afternoon Reset (Saves)",
+      "raw_image": "raw/slot3_carousel_bg.jpg",
+      "scrim_strength": 0.22,
+      "slides": [
+        {
+          "slide_num": 1,
+          "eyebrow": "CALM REMINDERS",
+          "lines": [
+            "4 quiet reminders",
+            "for a heavy afternoon"
+          ],
+          "footer": "swipe slowly  →",
+          "crop_bias": [
+            0.5,
+            0.45
+          ]
+        },
+        {
+          "slide_num": 2,
+          "eyebrow": "01 / 04",
+          "lines": [
+            "you are allowed to work",
+            "at a human pace."
+          ],
+          "footer": "@stillnote.daily",
+          "crop_bias": [
+            0.42,
+            0.38
+          ]
+        },
+        {
+          "slide_num": 3,
+          "eyebrow": "02 / 04",
+          "lines": [
+            "not everything urgent",
+            "is actually important."
+          ],
+          "footer": "@stillnote.daily",
+          "crop_bias": [
+            0.58,
+            0.48
+          ]
+        },
+        {
+          "slide_num": 4,
+          "eyebrow": "03 / 04",
+          "lines": [
+            "stepping away for",
+            "five quiet minutes",
+            "is not falling behind."
+          ],
+          "footer": "@stillnote.daily",
+          "crop_bias": [
+            0.46,
+            0.55
+          ]
+        },
+        {
+          "slide_num": 5,
+          "eyebrow": "04 / 04",
+          "lines": [
+            "be gentle with what",
+            "you didn't finish today.",
+            "",
+            "rest is still earned."
+          ],
+          "footer": "save for later  ·  @stillnote.daily",
+          "crop_bias": [
+            0.54,
+            0.42
+          ]
+        }
+      ],
+      "caption": "Save this for the next time the afternoon feels louder than it needs to be.\n\n#stillnotedaily #slowliving #gentleproductivity #calmreminders #mindfulness",
+      "audio_suggestion": "Optional soft lo-fi / warm piano carousel audio",
+      "rendered_files": {
+        "slides": [
+          "rendered/slot3_afternoon_carousel/slide_01.jpg",
+          "rendered/slot3_afternoon_carousel/slide_02.jpg",
+          "rendered/slot3_afternoon_carousel/slide_03.jpg",
+          "rendered/slot3_afternoon_carousel/slide_04.jpg",
+          "rendered/slot3_afternoon_carousel/slide_05.jpg"
+        ],
+        "cover_jpg": "rendered/slot3_afternoon_carousel/slide_01.jpg"
+      }
+    },
+    {
+      "slot": 4,
+      "id": "slot4_goldenhour_reel",
+      "scheduled_local": "2026-12-19T17:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll",
+      "pillar": "Golden Hour Decompression",
+      "raw_image": "raw/slot4_golden_broll.jpg",
+      "text_anchor_y": 0.37,
+      "scrim_strength": 0.2,
+      "eyebrow": "GOLDEN HOUR",
+      "lines": [
+        "leave work where",
+        "work lives.",
+        "",
+        "the rest of the evening",
+        "belongs to you."
+      ],
+      "caption": "Close the tabs. Soften the light. You have done enough for today.\n\n#stillnotedaily #eveningroutine #slowdown #calmreminders #peacefulmind",
+      "audio_suggestion": "Warm golden-hour ambient guitar or soft felt piano",
+      "rendered_files": {
+        "video_mp4": "rendered/slot4_goldenhour_reel.mp4",
+        "preview_jpg": "rendered/slot4_goldenhour_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 5,
+      "id": "slot5_evening_reel",
+      "scheduled_local": "2026-12-19T21:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "minimalist_card",
+      "pillar": "Evening Wind-Down",
+      "raw_image": "raw/slot5_evening_card.jpg",
+      "text_anchor_y": 0.44,
+      "scrim_strength": 0.14,
+      "eyebrow": "EVENING STILLNESS",
+      "lines": [
+        "nothing else needs",
+        "to be solved tonight.",
+        "",
+        "let today rest."
+      ],
+      "caption": "Tomorrow can wait until morning. Rest well.\n\n#stillnotedaily #nightthoughts #calmreminders #slowliving #quietmind",
+      "audio_suggestion": "Minimalist nocturnal ambient drone or gentle soft piano",
+      "rendered_files": {
+        "video_mp4": "rendered/slot5_evening_reel.mp4",
+        "preview_jpg": "rendered/slot5_evening_reel_preview.jpg"
+      }
+    }
+  ]
+}

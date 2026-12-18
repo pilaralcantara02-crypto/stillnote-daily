@@ -1,0 +1,100 @@
+{
+  "account": "@stillnote.daily",
+  "meta_api": {
+    "host": "https://graph.facebook.com/v26.0",
+    "ig_user_id": "17841465443818616",
+    "ig_username": "stillnote.daily",
+    "page_id": "1555392597651970",
+    "page_name": "Stillnote.daily"
+  },
+  "language": "en",
+  "timezone": "America/Moncton",
+  "concept": "Calm reminders, micro-pauses, and quiet everyday moments in English.",
+  "tone": "Serene, reflective, unhurried, low-pressure, brief English captions.",
+  "cadence": {
+    "daily_total": 5,
+    "reels_9x16": 4,
+    "carousel_4x5": 1
+  },
+  "visual_identity": {
+    "palette": {
+      "cream": "#F5EFE6",
+      "sand": "#E8DFD1",
+      "warm_stone": "#CBBBA6",
+      "warm_taupe": "#8C7B6B",
+      "text_white": "#FCFBF8",
+      "shadow_rgba": [38, 30, 22, 115]
+    },
+    "typography": {
+      "primary_family": "Inter",
+      "fallback_family": "Lato",
+      "weight_headline": "Light",
+      "weight_body": "Regular",
+      "style": "modern, clean, airy line-height, subtle warm drop shadow"
+    },
+    "safe_zones": {
+      "reel_9x16": {
+        "width": 1080,
+        "height": 1920,
+        "margin_top": 290,
+        "margin_bottom": 470,
+        "margin_left": 120,
+        "margin_right": 165
+      },
+      "carousel_4x5": {
+        "width": 1080,
+        "height": 1350,
+        "margin_top": 150,
+        "margin_bottom": 160,
+        "margin_left": 115,
+        "margin_right": 115
+      }
+    },
+    "reel_video": {
+      "duration_seconds": 6.5,
+      "fps": 30,
+      "codec": "libx264",
+      "pixel_format": "yuv420p",
+      "motion": "gentle_ken_burns_zoom_in",
+      "zoom_end": 1.045,
+      "audio": "subtle_warm_ambient_silence_aac"
+    }
+  },
+  "daily_schedule_moncton": [
+    {
+      "slot": 1,
+      "time_local": "08:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll",
+      "pillar": "Morning Grounding"
+    },
+    {
+      "slot": 2,
+      "time_local": "11:30",
+      "format": "reel_9x16",
+      "visual_type": "minimalist_card",
+      "pillar": "Mid-Morning Micro-Pause"
+    },
+    {
+      "slot": 3,
+      "time_local": "14:30",
+      "format": "carousel_4x5",
+      "visual_type": "carousel_5_slides",
+      "pillar": "Afternoon Reset (Saves)"
+    },
+    {
+      "slot": 4,
+      "time_local": "17:30",
+      "format": "reel_9x16",
+      "visual_type": "b_roll",
+      "pillar": "Golden Hour Decompression"
+    },
+    {
+      "slot": 5,
+      "time_local": "21:00",
+      "format": "reel_9x16",
+      "visual_type": "minimalist_card",
+      "pillar": "Evening Wind-Down"
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""
+Free Official Meta Instagram API Publisher for @stillnote.daily (Instagram Login).
+- Host: https://graph.instagram.com/v26.0
+- Direct binary upload for Reels (.mp4) via https://rupload.facebook.com/ig-api-upload/v26.0
+  (no external video hosting required for the 4 daily Reels).
+- Carousel (4:5 JPEG slides) via public HTTPS URLs (--media-base-url or STILLNOTE_MEDIA_BASE_URL).
+- Strictly refuses to publish unapproved drafts (approved must be true in batch.json).
+- Idempotent: records published_media_id in batch.json so slots never double-post.
+"""
+
+import argparse
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+API_VERSION = os.environ.get("IG_API_VERSION", "v26.0")
+GRAPH_BASE = f"https://graph.facebook.com/{API_VERSION}"
+RUPLOAD_BASE = f"https://rupload.facebook.com/ig-api-upload/{API_VERSION}"
+MONCTON_TZ = ZoneInfo("America/Moncton")
+DEFAULT_STILLNOTE_IG_ID = "17841465443818616"
+
+
+def get_token() -> str:
+    for var in ("STILLNOTE_API_TOKEN", "META_GRAPH_ACCESS_TOKEN", "IG_ACCESS_TOKEN"):
+        val = os.environ.get(var, "").strip()
+        if val:
+            return val
+    raise RuntimeError("Missing STILLNOTE_API_TOKEN environment variable.")
+
+
+def api_request(url: str, method: str = "GET", headers: dict | None = None, json_body: dict | None = None, raw_body: bytes | None = None):
+    req_headers = dict(headers or {})
+    data = None
+    if json_body is not None:
+        data = json.dumps(json_body).encode("utf-8")
+        req_headers.setdefault("Content-Type", "application/json")
+    elif raw_body is not None:
+        data = raw_body
+    req = urllib.request.Request(url, data=data, method=method, headers=req_headers)
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            body = resp.read().decode("utf-8")
+            return json.loads(body) if body else {}
+    except urllib.error.HTTPError as e:
+        err_text = e.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Meta API HTTP {e.code} on {method} {url}: {err_text}") from e
+
+
+def get_ig_user_id(_token: str) -> str:
+    return os.environ.get("IG_USER_ID", "").strip() or DEFAULT_STILLNOTE_IG_ID
+
+
+def get_account_info(token: str) -> dict:
+    ig_id = get_ig_user_id(token)
+    url = f"{GRAPH_BASE}/{ig_id}?fields=id,username,name,followers_count,media_count"
+    info = api_request(url, headers={"Authorization": f"Bearer {token}"})
+    if info.get("username") != "stillnote.daily":
+        raise RuntimeError(f"Safety lock: expected @stillnote.daily, got @{info.get('username')}")
+    return info
+
+
+def wait_for_container(container_id: str, token: str, timeout_sec: int = 180) -> dict:
+    deadline = time.time() + timeout_sec
+    last_resp = {}
+    while time.time() < deadline:
+        url = f"{GRAPH_BASE}/{container_id}?fields=status_code,status"
+        last_resp = api_request(url, headers={"Authorization": f"Bearer {token}"})
+        code = last_resp.get("status_code")
+        if code in ("FINISHED", "PUBLISHED"):
+            return last_resp
+        if code in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Container {container_id} failed: {last_resp}")
+        time.sleep(4)
+    raise TimeoutError(f"Timed out waiting for container {container_id}: {last_resp}")
+
+
+def publish_reel_binary(ig_id: str, token: str, mp4_path: Path, caption: str) -> dict:
+    if not mp4_path.exists():
+        raise FileNotFoundError(f"Missing Reel video: {mp4_path}")
+
+    # Step 1: Create resumable Reel container
+    create_resp = api_request(
+        f"{GRAPH_BASE}/{ig_id}/media",
+        method="POST",
+        headers={"Authorization": f"Bearer {token}"},
+        json_body={
+            "media_type": "REELS",
+            "upload_type": "resumable",
+            "caption": caption,
+            "share_to_feed": True,
+        },
+    )
+    container_id = create_resp["id"]
+
+    # Step 2: Upload MP4 bytes directly to rupload.facebook.com (zero external hosting needed)
+    video_bytes = mp4_path.read_bytes()
+    upload_resp = api_request(
+        f"{RUPLOAD_BASE}/{container_id}",
+        method="POST",
+        headers={
+            "Authorization": f"OAuth {token}",
+            "offset": "0",
+            "file_size": str(len(video_bytes)),
+            "Content-Type": "application/octet-stream",
+        },
+        raw_body=video_bytes,
+    )
+    if not upload_resp.get("success", False):
+        raise RuntimeError(f"Resumable upload failed for {mp4_path.name}: {upload_resp}")
+
+    # Step 3: Poll until Meta finishes processing
+    wait_for_container(container_id, token)
+
+    # Step 4: Publish container
+    pub_resp = api_request(
+        f"{GRAPH_BASE}/{ig_id}/media_publish",
+        method="POST",
+        headers={"Authorization": f"Bearer {token}"},
+        json_body={"creation_id": container_id},
+    )
+    media_id = pub_resp["id"]
+    permalink = None
+    try:
+        meta = api_request(
+            f"{GRAPH_BASE}/{media_id}?fields=id,permalink",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        permalink = meta.get("permalink")
+    except Exception:
+        pass
+    return {"container_id": container_id, "media_id": media_id, "permalink": permalink}
+
+
+def publish_carousel(ig_id: str, token: str, slide_urls: list[str], caption: str) -> dict:
+    if len(slide_urls) < 2:
+        raise ValueError("Instagram carousels require at least 2 JPEG image URLs.")
+
+    child_ids = []
+    for img_url in slide_urls:
+        c_resp = api_request(
+            f"{GRAPH_BASE}/{ig_id}/media",
+            method="POST",
+            headers={"Authorization": f"Bearer {token}"},
+            json_body={
+                "image_url": img_url,
+                "is_carousel_item": True,
+            },
+        )
+        cid = c_resp["id"]
+        wait_for_container(cid, token, timeout_sec=90)
+        child_ids.append(cid)
+
+    parent_resp = api_request(
+        f"{GRAPH_BASE}/{ig_id}/media",
+        method="POST",
+        headers={"Authorization": f"Bearer {token}"},
+        json_body={
+            "media_type": "CAROUSEL",
+            "children": ",".join(child_ids),
+            "caption": caption,
+        },
+    )
+    parent_id = parent_resp["id"]
+    wait_for_container(parent_id, token, timeout_sec=120)
+
+    pub_resp = api_request(
+        f"{GRAPH_BASE}/{ig_id}/media_publish",
+        method="POST",
+        headers={"Authorization": f"Bearer {token}"},
+        json_body={"creation_id": parent_id},
+    )
+    media_id = pub_resp["id"]
+    permalink = None
+    try:
+        meta = api_request(
+            f"{GRAPH_BASE}/{media_id}?fields=id,permalink",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        permalink = meta.get("permalink")
+    except Exception:
+        pass
+    return {"container_id": parent_id, "child_ids": child_ids, "media_id": media_id, "permalink": permalink}
+
+
+def publish_item(batch_dir: Path, data: dict, item: dict, token: str, ig_id: str, media_base_url: str | None) -> dict:
+    if item.get("published_media_id"):
+        return {"skipped": True, "reason": "already_published", "media_id": item["published_media_id"]}
+
+    fmt = item["format"]
+    rendered = item.get("rendered_files", {})
+    if fmt == "reel_9x16":
+        mp4_path = batch_dir / rendered["video_mp4"]
+        res = publish_reel_binary(ig_id, token, mp4_path, item["caption"])
+    elif fmt == "carousel_4x5":
+        if not media_base_url:
+            raise RuntimeError(
+                "Carousel slides require public HTTPS JPEG URLs (--media-base-url or STILLNOTE_MEDIA_BASE_URL)."
+            )
+        slide_urls = [f"{media_base_url.rstrip('/')}/{rel}" for rel in rendered["slides"]]
+        res = publish_carousel(ig_id, token, slide_urls, item["caption"])
+    else:
+        raise ValueError(f"Unsupported format: {fmt}")
+
+    item["published_media_id"] = res["media_id"]
+    item["published_permalink"] = res.get("permalink")
+    item["published_at_utc"] = datetime.now(timezone.utc).isoformat()
+    return res
+
+
+def cmd_verify(_args):
+    token = get_token()
+    info = get_account_info(token)
+    ig_id = str(info.get("user_id") or info.get("id"))
+    quota = api_request(
+        f"{GRAPH_BASE}/{ig_id}/content_publishing_limit?fields=quota_usage,config",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    print(json.dumps({"account": info, "publishing_limit": quota}, indent=2))
+
+
+def cmd_publish_slot(args):
+    manifest_path = args.batch_dir / "batch.json"
+    data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if not data.get("approved"):
+        print("BLOCKED: Batch is not approved (approved=false).", file=sys.stderr)
+        sys.exit(2)
+
+    item = next((i for i in data["items"] if i["slot"] == args.slot), None)
+    if not item:
+        raise ValueError(f"Slot {args.slot} not found in {manifest_path}")
+
+    token = get_token()
+    ig_id = get_ig_user_id(token)
+    res = publish_item(args.batch_dir, data, item, token, ig_id, args.media_base_url)
+    manifest_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps({"slot": args.slot, "result": res}, indent=2))
+
+
+def cmd_publish_due(args):
+    manifest_path = args.batch_dir / "batch.json"
+    data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if not data.get("approved"):
+        print("Skipping unapproved draft batch.")
+        return
+
+    now_moncton = datetime.now(MONCTON_TZ)
+    token = get_token() if not args.dry_run else ""
+    ig_id = get_ig_user_id(token) if not args.dry_run else "DRY_RUN"
+
+    results = []
+    for item in data["items"]:
+        if item.get("published_media_id"):
+            continue
+        sched = datetime.fromisoformat(item["scheduled_local"]).astimezone(MONCTON_TZ)
+        if sched <= now_moncton:
+            if args.dry_run:
+                results.append({"slot": item["slot"], "id": item["id"], "would_publish": True, "scheduled": item["scheduled_local"]})
+            else:
+                res = publish_item(args.batch_dir, data, item, token, ig_id, args.media_base_url)
+                results.append({"slot": item["slot"], "id": item["id"], "result": res})
+
+    if not args.dry_run and results:
+        manifest_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps({"now_moncton": now_moncton.isoformat(), "processed": results}, indent=2))
+
+
+def cmd_refresh_token(_args):
+    token = get_token()
+    qs = urllib.parse.urlencode({"grant_type": "ig_refresh_token", "access_token": token})
+    resp = api_request(f"https://graph.instagram.com/refresh_access_token?{qs}")
+    # Never print raw token to stdout; only print expiry metadata
+    print(json.dumps({
+        "refreshed": "access_token" in resp,
+        "token_type": resp.get("token_type"),
+        "expires_in_seconds": resp.get("expires_in"),
+    }, indent=2))
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Official Meta Instagram API publisher for @stillnote.daily")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_ver = sub.add_parser("verify", help="Verify IG token, username, and 24h publishing quota")
+    p_ver.set_defaults(func=cmd_verify)
+
+    p_slot = sub.add_parser("publish-slot", help="Publish a single approved slot immediately")
+    p_slot.add_argument("batch_dir", type=Path)
+    p_slot.add_argument("--slot", type=int, required=True)
+    p_slot.add_argument("--media-base-url", default=os.environ.get("STILLNOTE_MEDIA_BASE_URL"))
+    p_slot.set_defaults(func=cmd_publish_slot)
+
+    p_due = sub.add_parser("publish-due", help="Publish all approved slots due at or before current Moncton time")
+    p_due.add_argument("batch_dir", type=Path)
+    p_due.add_argument("--media-base-url", default=os.environ.get("STILLNOTE_MEDIA_BASE_URL"))
+    p_due.add_argument("--dry-run", action="store_true")
+    p_due.set_defaults(func=cmd_publish_due)
+
+    p_ref = sub.add_parser("refresh-token", help="Check/refresh 60-day Instagram long-lived token")
+    p_ref.set_defaults(func=cmd_refresh_token)
+
+    args = parser.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()
