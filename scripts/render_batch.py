@@ -159,13 +159,33 @@ def build_text_overlay(
     return combined
 
 
-def render_reel_mp4(bg_path: Path, overlay_path: Path, out_mp4: Path, duration: float = 6.5, fps: int = 30):
+AUDIO_DIR = Path("/home/antigravity/stillnote-daily/assets/audio")
+SLOT_AUDIO_MAP = {
+    1: "morning_warmth.m4a",
+    2: "midday_pause.m4a",
+    4: "golden_hour.m4a",
+    5: "evening_stillness.m4a",
+}
+
+
+def resolve_ambient_audio(slot: int, item: dict) -> Path | None:
+    custom = item.get("audio_file")
+    if custom:
+        p = Path(custom)
+        if p.exists():
+            return p
+    default_name = SLOT_AUDIO_MAP.get(slot, "midday_pause.m4a")
+    candidate = AUDIO_DIR / default_name
+    return candidate if candidate.exists() else None
+
+
+def render_reel_mp4(bg_path: Path, overlay_path: Path, out_mp4: Path, duration: float = 6.5, fps: int = 30, audio_path: Path | None = None):
     """
     Convert a 9:16 image + transparent typography overlay into an Instagram-ready Reel .mp4:
     - 1080x1920, 30 fps, H.264 High Profile, yuv420p, +faststart
     - Gentle smooth zoom-in (1.00 -> 1.045) on the background
     - Crisp typography overlay with soft 0.55s fade-in
-    - Clean stereo 44.1kHz AAC silent track (Meta Graph API & IG Reels compliant)
+    - Warm soft ambient AAC stereo track (or clean silent AAC fallback if none found)
     """
     total_frames = int(round(duration * fps))
     zoom_step = 0.045 / total_frames
@@ -181,13 +201,19 @@ def render_reel_mp4(bg_path: Path, overlay_path: Path, out_mp4: Path, duration: 
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-loop", "1", "-i", str(bg_path),
         "-loop", "1", "-i", str(overlay_path),
-        "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
+    ]
+    if audio_path and audio_path.exists():
+        cmd += ["-stream_loop", "-1", "-i", str(audio_path)]
+    else:
+        cmd += ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"]
+
+    cmd += [
         "-filter_complex", filter_complex,
         "-map", "[v]", "-map", "2:a",
         "-t", f"{duration:.2f}",
         "-c:v", "libx264", "-preset", "medium", "-crf", "18",
         "-profile:v", "high", "-level", "4.1",
-        "-c:a", "aac", "-b:a", "128k",
+        "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
         "-movflags", "+faststart",
         str(out_mp4),
     ]
@@ -283,8 +309,9 @@ def render_batch(batch_dir: Path):
             comp.alpha_composite(overlay)
             comp.convert("RGB").save(preview_jpg, quality=94)
 
-            print(f"[Slot {slot}] Rendering Reel MP4 -> {reel_mp4.name} ...")
-            render_reel_mp4(bg_layer_path, overlay_path, reel_mp4, duration=6.5, fps=30)
+            audio_track = resolve_ambient_audio(slot, item)
+            print(f"[Slot {slot}] Rendering Reel MP4 -> {reel_mp4.name} (audio={audio_track.name if audio_track else 'silent'}) ...")
+            render_reel_mp4(bg_layer_path, overlay_path, reel_mp4, duration=6.5, fps=30, audio_path=audio_track)
 
             item["rendered_files"] = {
                 "video_mp4": str(reel_mp4.relative_to(batch_dir)),
