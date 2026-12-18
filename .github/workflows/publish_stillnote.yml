@@ -2,9 +2,14 @@ name: Publish Due @stillnote.daily Slots (Moncton)
 
 on:
   schedule:
-    # Runs every 15 minutes; ig_publish.py checks exact America/Moncton (AST/ADT) timestamps
-    # and publishes only approved slots whose scheduled_local <= now (idempotent).
-    - cron: "*/15 * * * *"
+    # Targeted America/Moncton (AST = UTC-4) windows + 20-min backup to minimize GitHub cron throttling:
+    # 08:00 AST = 12:00 UTC | 11:30 AST = 15:30 UTC | 14:30 AST = 18:30 UTC
+    # 17:30 AST = 21:30 UTC | 21:00 AST = 01:00 UTC (+1d)
+    - cron: "0,20 12 * * *"
+    - cron: "30,50 15 * * *"
+    - cron: "30,50 18 * * *"
+    - cron: "30,50 21 * * *"
+    - cron: "0,20 1 * * *"
   workflow_dispatch:
     inputs:
       verify_only:

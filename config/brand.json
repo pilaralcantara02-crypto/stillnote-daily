@@ -17,6 +17,11 @@
     "carousel_4x5": 1
   },
   "visual_identity": {
+    "holiday_visual_direction": {
+      "allow_exteriors": true,
+      "elements": ["snowy pine trees", "soft falling snow", "cozy pastel-colored winter houses/cabins", "subtle deep red velvet ribbon bow accent"],
+      "palette_note": "Not limited strictly to earth/brown tones during holidays — soft pastel winter tones (misty blue, pale sage, cream, blush snow) harmonize cleanly with @stillnote.daily."
+    },
     "palette": {
       "cream": "#F5EFE6",
       "sand": "#E8DFD1",
