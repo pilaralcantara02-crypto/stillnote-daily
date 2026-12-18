@@ -4,15 +4,17 @@
   "timezone": "America/Moncton",
   "status": "approved",
   "approved": true,
-  "approved_at": "2026-12-18T12:46:02.228790+00:00",
+  "approved_at": "2026-12-18T15:54:42.520189+00:00",
+  "grid_sequence": "Imagen (08:00) -> Fondo liso (11:30) -> Imagen Carrusel (14:30) -> Fondo liso (17:30) -> Imagen (21:00)",
   "items": [
     {
       "slot": 1,
       "id": "slot1_morning_reel",
       "scheduled_local": "2026-12-19T08:00:00-04:00",
       "format": "reel_9x16",
-      "visual_type": "b_roll",
+      "visual_type": "b_roll_image",
       "pillar": "Morning Grounding",
+      "is_ai_generated": true,
       "raw_image": "raw/slot1_morning_broll.jpg",
       "text_anchor_y": 0.37,
       "scrim_strength": 0.24,
@@ -23,26 +25,55 @@
         "",
         "begin slowly."
       ],
-      "caption": "A quiet start still counts as progress. Take one slow breath before you open the rest of your day.\n\n#stillnotedaily #calmreminders #slowmorning #mindfulliving #quietmoments",
-      "audio_suggestion": "Soft morning piano or gentle warm room ambience (low volume, 10–15%)",
+      "caption": "A quiet start still counts as progress. Take one slow breath before you open the rest of your day.",
+      "audio_track": "morning_warmth.m4a",
       "rendered_files": {
         "video_mp4": "rendered/slot1_morning_reel.mp4",
         "preview_jpg": "rendered/slot1_morning_reel_preview.jpg"
-      },
-      "is_ai_generated": true
+      }
+    },
+    {
+      "slot": 2,
+      "id": "slot2_midday_card_reel",
+      "scheduled_local": "2026-12-19T11:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Mid-Morning Slow Pace",
+      "is_ai_generated": true,
+      "solid_bg": "#CFC1AE",
+      "solid_bg_bottom": "#C3B39E",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "MIDDAY NOTE",
+      "lines": [
+        "slowness is not laziness.",
+        "",
+        "it is how you hear",
+        "yourself think again."
+      ],
+      "caption": "You don't need to earn a quiet afternoon.",
+      "audio_track": "midday_pause.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot2_midday_card_reel.mp4",
+        "preview_jpg": "rendered/slot2_midday_card_reel_preview.jpg"
+      }
     },
     {
       "slot": 3,
       "id": "slot3_afternoon_carousel",
       "scheduled_local": "2026-12-19T14:30:00-04:00",
       "format": "carousel_4x5",
-      "visual_type": "carousel_5_slides",
+      "visual_type": "carousel_image_cover",
       "pillar": "Afternoon Reset (Saves)",
-      "raw_image": "raw/slot3_carousel_bg.jpg",
-      "scrim_strength": 0.22,
+      "is_ai_generated": true,
+      "raw_image": "raw/slot3_afternoon_window.jpg",
+      "scrim_strength": 0.24,
       "slides": [
         {
           "slide_num": 1,
+          "raw_image": "raw/slot3_afternoon_window.jpg",
+          "text_anchor_y": 0.3,
+          "scrim_strength": 0.26,
           "eyebrow": "CALM REMINDERS",
           "lines": [
             "4 quiet reminders",
@@ -51,51 +82,47 @@
           "footer": "swipe slowly  →",
           "crop_bias": [
             0.5,
-            0.45
+            0.65
           ]
         },
         {
           "slide_num": 2,
+          "solid_bg": "#CFC1AE",
+          "solid_bg_bottom": "#C4B5A1",
           "eyebrow": "01 / 04",
           "lines": [
             "you are allowed to work",
             "at a human pace."
           ],
-          "footer": "@stillnote.daily",
-          "crop_bias": [
-            0.42,
-            0.38
-          ]
+          "footer": "@stillnote.daily"
         },
         {
           "slide_num": 3,
+          "solid_bg": "#CBBCA8",
+          "solid_bg_bottom": "#C0B09B",
           "eyebrow": "02 / 04",
           "lines": [
             "not everything urgent",
             "is actually important."
           ],
-          "footer": "@stillnote.daily",
-          "crop_bias": [
-            0.58,
-            0.48
-          ]
+          "footer": "@stillnote.daily"
         },
         {
           "slide_num": 4,
+          "solid_bg": "#C7B8A4",
+          "solid_bg_bottom": "#BCAC97",
           "eyebrow": "03 / 04",
           "lines": [
             "stepping away for",
             "five quiet minutes",
             "is not falling behind."
           ],
-          "footer": "@stillnote.daily",
-          "crop_bias": [
-            0.46,
-            0.55
-          ]
+          "footer": "@stillnote.daily"
         },
         {
           "slide_num": 5,
+          "solid_bg": "#C2B39E",
+          "solid_bg_bottom": "#B6A690",
           "eyebrow": "04 / 04",
           "lines": [
             "be gentle with what",
@@ -103,15 +130,10 @@
             "",
             "rest is still earned."
           ],
-          "footer": "save for later  ·  @stillnote.daily",
-          "crop_bias": [
-            0.54,
-            0.42
-          ]
+          "footer": "save for later  ·  @stillnote.daily"
         }
       ],
-      "caption": "Save this for the next time the afternoon feels louder than it needs to be.\n\n#stillnotedaily #slowliving #gentleproductivity #calmreminders #mindfulness",
-      "audio_suggestion": "Optional soft lo-fi / warm piano carousel audio",
+      "caption": "Save this for the next time the afternoon feels louder than it needs to be.",
       "rendered_files": {
         "slides": [
           "rendered/slot3_afternoon_carousel/slide_01.jpg",
@@ -121,9 +143,59 @@
           "rendered/slot3_afternoon_carousel/slide_05.jpg"
         ],
         "cover_jpg": "rendered/slot3_afternoon_carousel/slide_01.jpg"
-      },
-      "is_ai_generated": true
+      }
+    },
+    {
+      "slot": 4,
+      "id": "slot4_afternoon_card_reel",
+      "scheduled_local": "2026-12-19T17:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Golden Hour Quiet Living",
+      "is_ai_generated": true,
+      "solid_bg": "#C5B5A1",
+      "solid_bg_bottom": "#B8A792",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "LATE AFTERNOON",
+      "lines": [
+        "some days are not meant",
+        "to be optimized.",
+        "",
+        "they are meant",
+        "to be lived quietly."
+      ],
+      "caption": "Let today be simple.",
+      "audio_track": "golden_hour.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot4_afternoon_card_reel.mp4",
+        "preview_jpg": "rendered/slot4_afternoon_card_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 5,
+      "id": "slot5_evening_lamp_reel",
+      "scheduled_local": "2026-12-19T21:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Evening Wind-Down",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot5_evening_lamp.jpg",
+      "text_anchor_y": 0.34,
+      "scrim_strength": 0.22,
+      "eyebrow": "NIGHT NOTE",
+      "lines": [
+        "breathe out the weight",
+        "you carried all week.",
+        "",
+        "you are safe to pause here."
+      ],
+      "caption": "Soften into the night. Nothing is asking for your hurry right now.",
+      "audio_track": "evening_stillness.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot5_evening_lamp_reel.mp4",
+        "preview_jpg": "rendered/slot5_evening_lamp_reel_preview.jpg"
+      }
     }
-  ],
-  "note": "Slot 1 (Morning Reel) & Slot 3 (Carousel) ready; add 3 fresh Reels for slots 2, 4, 5 to complete Dec 19."
+  ]
 }

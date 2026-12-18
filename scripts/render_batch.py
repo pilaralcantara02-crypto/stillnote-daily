@@ -51,7 +51,7 @@ def fit_crop(img: Image.Image, target_w: int, target_h: int, bias=(0.5, 0.5)) ->
 def apply_soft_scrim(base: Image.Image, center_y_ratio: float, strength: float) -> Image.Image:
     """Apply a very gentle elliptical warm scrim behind the text area for effortless legibility."""
     if strength <= 0:
-        return base.copy()
+        return base.convert("RGBA")
     w, h = base.size
     mw, mh = 180, int(round(180 * h / w))
     mask = Image.new("L", (mw, mh), 0)
@@ -258,6 +258,33 @@ def make_contact_sheet(
     sheet.save(out_path, quality=94)
 
 
+def make_solid_bg(width: int, height: int, hex_top: str, hex_bottom: str | None = None) -> Image.Image:
+    """Create a silky-smooth, ultra-clean warm solid/subtle-gradient minimalist card background."""
+    def hex_to_rgb(h: str) -> tuple[int, int, int]:
+        h = h.lstrip("#")
+        return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
+
+    c1 = hex_to_rgb(hex_top)
+    c2 = hex_to_rgb(hex_bottom) if hex_bottom else c1
+    if c1 == c2:
+        return Image.new("RGB", (width, height), c1)
+
+    grad = Image.new("RGB", (1, height))
+    px = grad.load()
+    for y in range(height):
+        t = y / max(1, height - 1)
+        px[0, y] = tuple(int(round(c1[i] + (c2[i] - c1[i]) * t)) for i in range(3))
+    return grad.resize((width, height), Image.Resampling.BILINEAR)
+
+
+def load_bg(batch_dir: Path, spec: dict, w: int, h: int, bias=(0.5, 0.5)) -> Image.Image:
+    if spec.get("solid_bg"):
+        return make_solid_bg(w, h, spec["solid_bg"], spec.get("solid_bg_bottom"))
+    raw_path = batch_dir / spec["raw_image"]
+    raw_img = Image.open(raw_path).convert("RGB")
+    return fit_crop(raw_img, w, h, bias=bias)
+
+
 def render_batch(batch_dir: Path):
     manifest_path = batch_dir / "batch.json"
     data = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -273,14 +300,12 @@ def render_batch(batch_dir: Path):
         item_id = item["id"]
         slot = item["slot"]
         time_str = item["scheduled_local"][11:16] + " AST"
-        raw_path = batch_dir / item["raw_image"]
-        raw_img = Image.open(raw_path).convert("RGB")
 
         if fmt == "reel_9x16":
             w, h = 1080, 1920
-            bg = fit_crop(raw_img, w, h, bias=(0.5, 0.5))
+            bg = load_bg(batch_dir, item, w, h, bias=(0.5, 0.5))
             anchor_y = float(item.get("text_anchor_y", 0.43))
-            scrim_strength = float(item.get("scrim_strength", 0.20))
+            scrim_strength = float(item.get("scrim_strength", 0.20 if not item.get("solid_bg") else 0.0))
             bg_scrim = apply_soft_scrim(bg, anchor_y, scrim_strength).convert("RGB")
 
             bg_layer_path = tmp_dir / f"{item_id}_bg.png"
@@ -298,7 +323,7 @@ def render_batch(batch_dir: Path):
                 anchor_y_ratio=anchor_y,
                 safe_left=115,
                 safe_right=165,
-                footer_y=None,  # neatly anchored below text block, keeping lower-third b-roll clean
+                footer_y=None,
                 body_size=56,
                 eyebrow_size=22,
                 footer_size=21,
@@ -317,11 +342,11 @@ def render_batch(batch_dir: Path):
                 "video_mp4": str(reel_mp4.relative_to(batch_dir)),
                 "preview_jpg": str(preview_jpg.relative_to(batch_dir)),
             }
-            review_tiles.append((f"Slot {slot} · {time_str}\nReel 9:16 ({item['visual_type']})", preview_jpg))
+            tag = "Imagen B-roll" if not item.get("solid_bg") else "Fondo liso"
+            review_tiles.append((f"Slot {slot} · {time_str}\nReel 9:16 ({tag})", preview_jpg))
 
         elif fmt == "carousel_4x5":
             w, h = 1080, 1350
-            scrim_strength = float(item.get("scrim_strength", 0.20))
             slide_files = []
             carousel_dir = out_dir / item_id
             carousel_dir.mkdir(parents=True, exist_ok=True)
@@ -329,25 +354,28 @@ def render_batch(batch_dir: Path):
             for slide in item["slides"]:
                 snum = slide["slide_num"]
                 bias = tuple(slide.get("crop_bias", [0.5, 0.5]))
-                zoom_factor = 1.0 + 0.04 * ((snum - 1) % 3)
-                zw = int(round(raw_img.width / zoom_factor))
-                zh = int(round(raw_img.height / zoom_factor))
-                lx = int(round((raw_img.width - zw) * bias[0]))
-                ly = int(round((raw_img.height - zh) * bias[1]))
-                cropped = raw_img.crop((lx, ly, lx + zw, ly + zh))
+                slide_spec = slide if (slide.get("raw_image") or slide.get("solid_bg")) else item
+                is_solid = bool(slide_spec.get("solid_bg"))
 
-                bg = fit_crop(cropped, w, h, bias=bias)
-                bg_scrim = apply_soft_scrim(bg, 0.47, scrim_strength)
+                if is_solid:
+                    bg = make_solid_bg(w, h, slide_spec["solid_bg"], slide_spec.get("solid_bg_bottom"))
+                else:
+                    raw_img = Image.open(batch_dir / slide_spec["raw_image"]).convert("RGB")
+                    bg = fit_crop(raw_img, w, h, bias=bias)
+
+                scrim_strength = float(slide.get("scrim_strength", 0.0 if is_solid else item.get("scrim_strength", 0.22)))
+                anchor_y = float(slide.get("text_anchor_y", 0.46 if is_solid else 0.34))
+                bg_scrim = apply_soft_scrim(bg, anchor_y, scrim_strength)
                 overlay = build_text_overlay(
                     width=w,
                     height=h,
                     eyebrow=slide.get("eyebrow", ""),
                     lines=slide["lines"],
                     footer=slide.get("footer", "@stillnote.daily"),
-                    anchor_y_ratio=0.47,
+                    anchor_y_ratio=anchor_y,
                     safe_left=110,
                     safe_right=110,
-                    footer_y=1155,
+                    footer_y=1180 if is_solid else None,
                     body_size=56 if snum == 1 else 52,
                     eyebrow_size=22,
                     footer_size=22,
@@ -362,10 +390,17 @@ def render_batch(batch_dir: Path):
                 "slides": slide_files,
                 "cover_jpg": slide_files[0],
             }
-            review_tiles.append((f"Slot {slot} · {time_str}\nCarousel 4:5 (5 slides)", batch_dir / slide_files[0]))
+            cover_tag = "Fondo liso" if item["slides"][0].get("solid_bg") else "Imagen portada"
+            review_tiles.append((f"Slot {slot} · {time_str}\nCarrusel 4:5 ({cover_tag})", batch_dir / slide_files[0]))
 
     contact_sheet = out_dir / "batch_review_board.jpg"
-    make_contact_sheet(review_tiles, contact_sheet)
+    seq_label = data.get("grid_sequence") or "4 Reels (9:16 MP4) + 1 Carrusel (4:5)"
+    make_contact_sheet(
+        review_tiles,
+        contact_sheet,
+        title=f"@stillnote.daily  —  {data.get('batch_id', '')} Draft Review (America/Moncton)",
+        subtitle=f"Secuencia: {seq_label}",
+    )
 
     carousel_item = next((i for i in data["items"] if i["format"] == "carousel_4x5"), None)
     if carousel_item:
@@ -374,8 +409,8 @@ def render_batch(batch_dir: Path):
         make_contact_sheet(
             slides,
             strip_path,
-            title="@stillnote.daily  —  Slot 3 Carousel (4:5 · 14:30 AST)",
-            subtitle="5-slide sequence designed for saves & shares  ·  1080×1350 px",
+            title=f"@stillnote.daily  —  {data.get('batch_id', '')} Slot 3 Carousel (4:5 · 14:30 AST)",
+            subtitle="Secuencia de 5 slides (1080×1350 px) diseñada para guardados y compartidos",
             tile_w=360,
             tile_h=450,
         )

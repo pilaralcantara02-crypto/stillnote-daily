@@ -1,0 +1,192 @@
+{
+  "batch_id": "2026-12-20",
+  "account": "@stillnote.daily",
+  "timezone": "America/Moncton",
+  "status": "approved",
+  "approved": true,
+  "approved_at": "2026-12-18T15:54:42.520189+00:00",
+  "grid_sequence": "Fondo liso (08:00) -> Imagen (11:30) -> Fondo liso Carrusel (14:30) -> Imagen (17:30) -> Fondo liso (21:00)",
+  "items": [
+    {
+      "slot": 1,
+      "id": "slot1_sunday_card_reel",
+      "scheduled_local": "2026-12-20T08:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Sunday Morning Grounding",
+      "is_ai_generated": true,
+      "solid_bg": "#D1C3B0",
+      "solid_bg_bottom": "#C5B6A1",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "SUNDAY MORNING",
+      "lines": [
+        "nothing has to be",
+        "figured out before noon.",
+        "",
+        "let the morning stay quiet."
+      ],
+      "caption": "Slow Sundays exist so you can remember what unhurried feels like.",
+      "audio_track": "morning_warmth.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot1_sunday_card_reel.mp4",
+        "preview_jpg": "rendered/slot1_sunday_card_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 2,
+      "id": "slot2_sunday_coffee_reel",
+      "scheduled_local": "2026-12-20T11:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Everyday Slow Moment",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot2_sunday_table.jpg",
+      "text_anchor_y": 0.34,
+      "scrim_strength": 0.22,
+      "eyebrow": "QUIET RITUAL",
+      "lines": [
+        "taste your coffee",
+        "while it is still warm.",
+        "",
+        "this small moment",
+        "is the whole point."
+      ],
+      "caption": "A warm cup and a quiet table are already enough.",
+      "audio_track": "midday_pause.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot2_sunday_coffee_reel.mp4",
+        "preview_jpg": "rendered/slot2_sunday_coffee_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 3,
+      "id": "slot3_sunday_reset_carousel",
+      "scheduled_local": "2026-12-20T14:30:00-04:00",
+      "format": "carousel_4x5",
+      "visual_type": "carousel_solid_cover",
+      "pillar": "Sunday Gentle Reset (Saves)",
+      "is_ai_generated": true,
+      "slides": [
+        {
+          "slide_num": 1,
+          "solid_bg": "#CFC1AE",
+          "solid_bg_bottom": "#C3B4A0",
+          "eyebrow": "SUNDAY RESET",
+          "lines": [
+            "a gentle reset",
+            "before a new week"
+          ],
+          "footer": "swipe slowly  →"
+        },
+        {
+          "slide_num": 2,
+          "solid_bg": "#CBBCA8",
+          "solid_bg_bottom": "#BFAF9A",
+          "eyebrow": "01 / 04",
+          "lines": [
+            "clear one small surface",
+            "in the room you sit in most."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 3,
+          "solid_bg": "#C7B8A3",
+          "solid_bg_bottom": "#BBAA95",
+          "eyebrow": "02 / 04",
+          "lines": [
+            "write down three things",
+            "that actually matter tomorrow,",
+            "and leave the rest."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 4,
+          "solid_bg": "#C3B49F",
+          "solid_bg_bottom": "#B7A690",
+          "eyebrow": "03 / 04",
+          "lines": [
+            "put your phone in another room",
+            "for thirty quiet minutes."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 5,
+          "solid_bg": "#BEB09A",
+          "solid_bg_bottom": "#B1A18B",
+          "eyebrow": "04 / 04",
+          "lines": [
+            "go into monday rested,",
+            "not already exhausted."
+          ],
+          "footer": "save for sunday  ·  @stillnote.daily"
+        }
+      ],
+      "caption": "No big checklist needed—just a quiet reset before Monday begins.",
+      "rendered_files": {
+        "slides": [
+          "rendered/slot3_sunday_reset_carousel/slide_01.jpg",
+          "rendered/slot3_sunday_reset_carousel/slide_02.jpg",
+          "rendered/slot3_sunday_reset_carousel/slide_03.jpg",
+          "rendered/slot3_sunday_reset_carousel/slide_04.jpg",
+          "rendered/slot3_sunday_reset_carousel/slide_05.jpg"
+        ],
+        "cover_jpg": "rendered/slot3_sunday_reset_carousel/slide_01.jpg"
+      }
+    },
+    {
+      "slot": 4,
+      "id": "slot4_sunday_window_reel",
+      "scheduled_local": "2026-12-20T17:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Golden Hour Stillness",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot4_sunday_window.jpg",
+      "text_anchor_y": 0.35,
+      "scrim_strength": 0.22,
+      "eyebrow": "GOLDEN HOUR",
+      "lines": [
+        "peace often feels",
+        "ordinary at first.",
+        "",
+        "let yourself stay in it."
+      ],
+      "caption": "Late afternoon light, an open page, and nowhere you need to rush.",
+      "audio_track": "golden_hour.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot4_sunday_window_reel.mp4",
+        "preview_jpg": "rendered/slot4_sunday_window_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 5,
+      "id": "slot5_sunday_night_card_reel",
+      "scheduled_local": "2026-12-20T21:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Sunday Night Peace",
+      "is_ai_generated": true,
+      "solid_bg": "#B9A995",
+      "solid_bg_bottom": "#AA9984",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "SUNDAY NIGHT",
+      "lines": [
+        "you do not have to carry",
+        "next week tonight.",
+        "",
+        "sleep first."
+      ],
+      "caption": "Monday will meet you in the morning. Tonight belongs to rest.",
+      "audio_track": "evening_stillness.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot5_sunday_night_card_reel.mp4",
+        "preview_jpg": "rendered/slot5_sunday_night_card_reel_preview.jpg"
+      }
+    }
+  ]
+}

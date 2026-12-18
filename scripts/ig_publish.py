@@ -199,6 +199,72 @@ def publish_carousel(ig_id: str, token: str, slide_urls: list[str], caption: str
     return {"container_id": parent_id, "child_ids": child_ids, "media_id": media_id, "permalink": permalink, "is_ai_generated": is_ai_generated}
 
 
+DEFAULT_STILLNOTE_FB_PAGE_ID = "1555392597651970"
+
+
+def get_fb_page_token_if_permitted(user_token: str) -> tuple[str | None, str]:
+    """Return (page_access_token, status_reason) for Stillnote.daily FB Page if pages_manage_posts is granted."""
+    try:
+        perms_resp = api_request(
+            f"{GRAPH_BASE}/me/permissions",
+            headers={"Authorization": f"Bearer {user_token}"},
+        )
+        granted = {p["permission"] for p in perms_resp.get("data", []) if p.get("status") == "granted"}
+        if "pages_manage_posts" not in granted:
+            return None, "missing_pages_manage_posts"
+
+        accts = api_request(
+            f"{GRAPH_BASE}/me/accounts?fields=id,name,access_token",
+            headers={"Authorization": f"Bearer {user_token}"},
+        )
+        for p in accts.get("data", []):
+            if str(p.get("id")) == DEFAULT_STILLNOTE_FB_PAGE_ID and p.get("access_token"):
+                return p["access_token"], "ready"
+        return None, "fb_page_not_found"
+    except Exception as e:
+        return None, f"error:{e}"
+
+
+def publish_fb_page_reel(page_token: str, mp4_path: Path, caption: str) -> dict:
+    """Publish a Reel directly to the Stillnote.daily Facebook Page (1555392597651970)."""
+    start_resp = api_request(
+        f"{GRAPH_BASE}/{DEFAULT_STILLNOTE_FB_PAGE_ID}/video_reels",
+        method="POST",
+        headers={"Authorization": f"Bearer {page_token}"},
+        json_body={"upload_phase": "start"},
+    )
+    video_id = start_resp["video_id"]
+    upload_url = start_resp.get("upload_url") or f"https://rupload.facebook.com/video-upload/{API_VERSION}/{video_id}"
+
+    video_bytes = mp4_path.read_bytes()
+    up_resp = api_request(
+        upload_url,
+        method="POST",
+        headers={
+            "Authorization": f"OAuth {page_token}",
+            "offset": "0",
+            "file_size": str(len(video_bytes)),
+            "Content-Type": "application/octet-stream",
+        },
+        raw_body=video_bytes,
+    )
+    if not up_resp.get("success", False):
+        raise RuntimeError(f"FB Reel upload failed: {up_resp}")
+
+    finish_resp = api_request(
+        f"{GRAPH_BASE}/{DEFAULT_STILLNOTE_FB_PAGE_ID}/video_reels",
+        method="POST",
+        headers={"Authorization": f"Bearer {page_token}"},
+        json_body={
+            "upload_phase": "finish",
+            "video_id": video_id,
+            "video_state": "PUBLISHED",
+            "description": caption,
+        },
+    )
+    return {"fb_video_id": video_id, "fb_finish": finish_resp}
+
+
 def publish_item(batch_dir: Path, data: dict, item: dict, token: str, ig_id: str, media_base_url: str | None) -> dict:
     if item.get("published_media_id"):
         return {"skipped": True, "reason": "already_published", "media_id": item["published_media_id"]}
@@ -210,6 +276,17 @@ def publish_item(batch_dir: Path, data: dict, item: dict, token: str, ig_id: str
     if fmt == "reel_9x16":
         mp4_path = batch_dir / rendered["video_mp4"]
         res = publish_reel_binary(ig_id, token, mp4_path, item["caption"], is_ai_generated=is_ai_generated)
+        # Optional automatic cross-post to Stillnote.daily Facebook Page (never blocks Instagram)
+        page_tok, fb_status = get_fb_page_token_if_permitted(token)
+        if page_tok:
+            try:
+                fb_res = publish_fb_page_reel(page_tok, mp4_path, item["caption"])
+                res["facebook_crosspost"] = fb_res
+                item["fb_published_video_id"] = fb_res.get("fb_video_id")
+            except Exception as e:
+                res["facebook_crosspost"] = {"error": str(e)}
+        else:
+            res["facebook_crosspost"] = {"skipped": True, "reason": fb_status}
     elif fmt == "carousel_4x5":
         if not media_base_url:
             raise RuntimeError(
@@ -234,7 +311,12 @@ def cmd_verify(_args):
         f"{GRAPH_BASE}/{ig_id}/content_publishing_limit?fields=quota_usage,config",
         headers={"Authorization": f"Bearer {token}"},
     )
-    print(json.dumps({"account": info, "publishing_limit": quota}, indent=2))
+    _, fb_status = get_fb_page_token_if_permitted(token)
+    print(json.dumps({
+        "account": info,
+        "publishing_limit": quota,
+        "facebook_page_crosspost": {"page_id": DEFAULT_STILLNOTE_FB_PAGE_ID, "status": fb_status},
+    }, indent=2))
 
 
 def cmd_publish_slot(args):
