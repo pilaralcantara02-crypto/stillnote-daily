@@ -1,0 +1,202 @@
+{
+  "batch_id": "2026-12-25",
+  "account": "@stillnote.daily",
+  "timezone": "America/Moncton",
+  "status": "draft",
+  "approved": false,
+  "approved_at": null,
+  "theme": "Christmas Day — Quiet Joy & Warmth",
+  "grid_sequence": "Imagen (08:00) -> Fondo liso (11:30) -> Imagen Carrusel (14:30) -> Fondo liso (17:30) -> Imagen (21:00)",
+  "items": [
+    {
+      "slot": 1,
+      "id": "slot1_dec25_morning_reel",
+      "scheduled_local": "2026-12-25T08:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Christmas Morning",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot1_xmas_morning.jpg",
+      "text_anchor_y": 0.34,
+      "scrim_strength": 0.2,
+      "eyebrow": "CHRISTMAS MORNING",
+      "lines": [
+        "merry christmas.",
+        "",
+        "may your morning be",
+        "warm, slow, and unhurried."
+      ],
+      "caption": "Wishing you a gentle, peaceful Christmas morning.",
+      "audio_track": "morning_warmth.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot1_dec25_morning_reel.mp4",
+        "preview_jpg": "rendered/slot1_dec25_morning_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 2,
+      "id": "slot2_dec25_card_reel",
+      "scheduled_local": "2026-12-25T11:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Christmas Midday",
+      "is_ai_generated": true,
+      "solid_bg": "#D0C2AF",
+      "solid_bg_bottom": "#C3B39E",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "GENTLE REMINDER",
+      "lines": [
+        "a quiet christmas",
+        "is still a full christmas.",
+        "",
+        "take what feels good",
+        "and leave the rest."
+      ],
+      "caption": "However today looks for you, it is allowed to be simple.",
+      "audio_track": "midday_pause.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot2_dec25_card_reel.mp4",
+        "preview_jpg": "rendered/slot2_dec25_card_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 3,
+      "id": "slot3_dec25_notes_carousel",
+      "scheduled_local": "2026-12-25T14:30:00-04:00",
+      "format": "carousel_4x5",
+      "visual_type": "carousel_image_cover",
+      "pillar": "Christmas Reflections (Saves)",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot3_xmas_table.jpg",
+      "scrim_strength": 0.22,
+      "slides": [
+        {
+          "slide_num": 1,
+          "raw_image": "raw/slot3_xmas_table.jpg",
+          "text_anchor_y": 0.28,
+          "scrim_strength": 0.2,
+          "eyebrow": "CHRISTMAS DAY",
+          "lines": [
+            "4 gentle notes",
+            "for christmas day"
+          ],
+          "footer": "swipe slowly  →",
+          "crop_bias": [
+            0.5,
+            0.72
+          ]
+        },
+        {
+          "slide_num": 2,
+          "solid_bg": "#CFC1AE",
+          "solid_bg_bottom": "#C3B4A0",
+          "eyebrow": "01 / 04",
+          "lines": [
+            "linger a little longer",
+            "at the table."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 3,
+          "solid_bg": "#CBBCA8",
+          "solid_bg_bottom": "#BFAF9A",
+          "eyebrow": "02 / 04",
+          "lines": [
+            "step away for five minutes",
+            "of quiet whenever your",
+            "energy needs a reset."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 4,
+          "solid_bg": "#C6B7A3",
+          "solid_bg_bottom": "#BAAA95",
+          "eyebrow": "03 / 04",
+          "lines": [
+            "notice the small kindnesses",
+            "happening quietly",
+            "around you."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 5,
+          "solid_bg": "#C1B19C",
+          "solid_bg_bottom": "#B4A38D",
+          "eyebrow": "04 / 04",
+          "lines": [
+            "gratitude does not have",
+            "to be loud to be real."
+          ],
+          "footer": "merry christmas  ·  @stillnote.daily"
+        }
+      ],
+      "caption": "Four quiet reminders to carry through the rest of Christmas Day.",
+      "rendered_files": {
+        "slides": [
+          "rendered/slot3_dec25_notes_carousel/slide_01.jpg",
+          "rendered/slot3_dec25_notes_carousel/slide_02.jpg",
+          "rendered/slot3_dec25_notes_carousel/slide_03.jpg",
+          "rendered/slot3_dec25_notes_carousel/slide_04.jpg",
+          "rendered/slot3_dec25_notes_carousel/slide_05.jpg"
+        ],
+        "cover_jpg": "rendered/slot3_dec25_notes_carousel/slide_01.jpg"
+      }
+    },
+    {
+      "slot": 4,
+      "id": "slot4_dec25_card_reel",
+      "scheduled_local": "2026-12-25T17:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Christmas Afternoon Calm",
+      "is_ai_generated": true,
+      "solid_bg": "#C4B4A0",
+      "solid_bg_bottom": "#B7A691",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "AFTERNOON PAUSE",
+      "lines": [
+        "you do not have to perform",
+        "joy on cue.",
+        "",
+        "quiet contentment",
+        "is more than enough."
+      ],
+      "caption": "Let the afternoon unfold at its own calm pace.",
+      "audio_track": "golden_hour.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot4_dec25_card_reel.mp4",
+        "preview_jpg": "rendered/slot4_dec25_card_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 5,
+      "id": "slot5_dec25_night_reel",
+      "scheduled_local": "2026-12-25T21:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Christmas Night Peace",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot5_xmas_night.jpg",
+      "text_anchor_y": 0.34,
+      "scrim_strength": 0.18,
+      "eyebrow": "CHRISTMAS NIGHT",
+      "lines": [
+        "let the warmth of today",
+        "settle quietly.",
+        "",
+        "rest deeply tonight."
+      ],
+      "caption": "A soft close to Christmas Day. Rest well.",
+      "audio_track": "evening_stillness.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot5_dec25_night_reel.mp4",
+        "preview_jpg": "rendered/slot5_dec25_night_reel_preview.jpg"
+      }
+    }
+  ]
+}

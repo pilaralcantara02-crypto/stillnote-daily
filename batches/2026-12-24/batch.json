@@ -1,0 +1,196 @@
+{
+  "batch_id": "2026-12-24",
+  "account": "@stillnote.daily",
+  "timezone": "America/Moncton",
+  "status": "draft",
+  "approved": false,
+  "approved_at": null,
+  "theme": "Christmas Eve — Presence Over Perfection",
+  "grid_sequence": "Fondo liso (08:00) -> Imagen (11:30) -> Fondo liso Carrusel (14:30) -> Imagen (17:30) -> Fondo liso (21:00)",
+  "items": [
+    {
+      "slot": 1,
+      "id": "slot1_dec24_eve_card_reel",
+      "scheduled_local": "2026-12-24T08:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Christmas Eve Morning",
+      "is_ai_generated": true,
+      "solid_bg": "#D1C3B0",
+      "solid_bg_bottom": "#C4B5A0",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "CHRISTMAS EVE",
+      "lines": [
+        "may today feel less",
+        "like a checklist",
+        "",
+        "and more like",
+        "a deep breath."
+      ],
+      "caption": "Wishing you a calm, unhurried start to Christmas Eve.",
+      "audio_track": "morning_warmth.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot1_dec24_eve_card_reel.mp4",
+        "preview_jpg": "rendered/slot1_dec24_eve_card_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 2,
+      "id": "slot2_dec24_cocoa_reel",
+      "scheduled_local": "2026-12-24T11:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Midday Warmth",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot2_eve_cocoa.jpg",
+      "text_anchor_y": 0.34,
+      "scrim_strength": 0.2,
+      "eyebrow": "QUIET MOMENT",
+      "lines": [
+        "pause in the middle",
+        "of the preparations.",
+        "",
+        "savor the warmth",
+        "already here."
+      ],
+      "caption": "Even on Christmas Eve, there is room for a quiet cup and a slow breath.",
+      "audio_track": "midday_pause.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot2_dec24_cocoa_reel.mp4",
+        "preview_jpg": "rendered/slot2_dec24_cocoa_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 3,
+      "id": "slot3_dec24_eve_carousel",
+      "scheduled_local": "2026-12-24T14:30:00-04:00",
+      "format": "carousel_4x5",
+      "visual_type": "carousel_solid_cover",
+      "pillar": "Christmas Eve Presence (Saves)",
+      "is_ai_generated": true,
+      "slides": [
+        {
+          "slide_num": 1,
+          "solid_bg": "#CFC1AE",
+          "solid_bg_bottom": "#C3B4A0",
+          "eyebrow": "CHRISTMAS EVE",
+          "lines": [
+            "a quiet checklist",
+            "for christmas eve"
+          ],
+          "footer": "swipe slowly  →"
+        },
+        {
+          "slide_num": 2,
+          "solid_bg": "#CBBCA8",
+          "solid_bg_bottom": "#BFAF9A",
+          "eyebrow": "01 / 04",
+          "lines": [
+            "let go of whatever",
+            "did not go according",
+            "to plan."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 3,
+          "solid_bg": "#C7B8A3",
+          "solid_bg_bottom": "#BBAA95",
+          "eyebrow": "02 / 04",
+          "lines": [
+            "put your phone down",
+            "long enough to actually",
+            "be in the room."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 4,
+          "solid_bg": "#C3B49F",
+          "solid_bg_bottom": "#B7A690",
+          "eyebrow": "03 / 04",
+          "lines": [
+            "hold gentle space for",
+            "whoever you are missing",
+            "tonight."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 5,
+          "solid_bg": "#BEB09A",
+          "solid_bg_bottom": "#B1A18B",
+          "eyebrow": "04 / 04",
+          "lines": [
+            "choose presence",
+            "over perfection."
+          ],
+          "footer": "warm christmas eve  ·  @stillnote.daily"
+        }
+      ],
+      "caption": "Everything that matters tonight is already in the room.",
+      "rendered_files": {
+        "slides": [
+          "rendered/slot3_dec24_eve_carousel/slide_01.jpg",
+          "rendered/slot3_dec24_eve_carousel/slide_02.jpg",
+          "rendered/slot3_dec24_eve_carousel/slide_03.jpg",
+          "rendered/slot3_dec24_eve_carousel/slide_04.jpg",
+          "rendered/slot3_dec24_eve_carousel/slide_05.jpg"
+        ],
+        "cover_jpg": "rendered/slot3_dec24_eve_carousel/slide_01.jpg"
+      }
+    },
+    {
+      "slot": 4,
+      "id": "slot4_dec24_lights_reel",
+      "scheduled_local": "2026-12-24T17:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Christmas Eve Twilight",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot4_eve_lights.jpg",
+      "text_anchor_y": 0.29,
+      "scrim_strength": 0.16,
+      "eyebrow": "TWILIGHT",
+      "lines": [
+        "dim the lights.",
+        "slow your voice.",
+        "",
+        "let the evening feel soft."
+      ],
+      "caption": "Quiet lights and a slower evening.",
+      "audio_track": "golden_hour.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot4_dec24_lights_reel.mp4",
+        "preview_jpg": "rendered/slot4_dec24_lights_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 5,
+      "id": "slot5_dec24_night_reel",
+      "scheduled_local": "2026-12-24T21:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Christmas Eve Night",
+      "is_ai_generated": true,
+      "solid_bg": "#B9A995",
+      "solid_bg_bottom": "#AA9984",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "SILENT NIGHT",
+      "lines": [
+        "may tonight bring you",
+        "warmth, quiet company,",
+        "",
+        "and a mind at ease."
+      ],
+      "caption": "Wishing you a peaceful Christmas Eve, wherever and however you are spending tonight.",
+      "audio_track": "evening_stillness.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot5_dec24_night_reel.mp4",
+        "preview_jpg": "rendered/slot5_dec24_night_reel_preview.jpg"
+      }
+    }
+  ]
+}

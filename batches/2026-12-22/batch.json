@@ -1,0 +1,195 @@
+{
+  "batch_id": "2026-12-22",
+  "account": "@stillnote.daily",
+  "timezone": "America/Moncton",
+  "status": "draft",
+  "approved": false,
+  "approved_at": null,
+  "theme": "Slowing Down Before Christmas",
+  "grid_sequence": "Fondo liso (08:00) -> Imagen (11:30) -> Fondo liso Carrusel (14:30) -> Imagen (17:30) -> Fondo liso (21:00)",
+  "items": [
+    {
+      "slot": 1,
+      "id": "slot1_dec22_card_reel",
+      "scheduled_local": "2026-12-22T08:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Morning Grounding",
+      "is_ai_generated": true,
+      "solid_bg": "#D1C3B0",
+      "solid_bg_bottom": "#C4B5A0",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "MORNING NOTE",
+      "lines": [
+        "the errands can wait",
+        "five more minutes.",
+        "",
+        "finish your morning breath first."
+      ],
+      "caption": "Before the day asks anything of you, take five quiet minutes that are just yours.",
+      "audio_track": "morning_warmth.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot1_dec22_card_reel.mp4",
+        "preview_jpg": "rendered/slot1_dec22_card_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 2,
+      "id": "slot2_dec22_mug_reel",
+      "scheduled_local": "2026-12-22T11:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Warm Winter Pause",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot2_winter_mug.jpg",
+      "text_anchor_y": 0.34,
+      "scrim_strength": 0.2,
+      "eyebrow": "MIDDAY WARMTH",
+      "lines": [
+        "hold something warm",
+        "with both hands.",
+        "",
+        "let your nervous system",
+        "catch up."
+      ],
+      "caption": "A warm mug and a slower exhale can soften an entire afternoon.",
+      "audio_track": "midday_pause.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot2_dec22_mug_reel.mp4",
+        "preview_jpg": "rendered/slot2_dec22_mug_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 3,
+      "id": "slot3_dec22_grounded_carousel",
+      "scheduled_local": "2026-12-22T14:30:00-04:00",
+      "format": "carousel_4x5",
+      "visual_type": "carousel_solid_cover",
+      "pillar": "Holiday Grounding (Saves)",
+      "is_ai_generated": true,
+      "slides": [
+        {
+          "slide_num": 1,
+          "solid_bg": "#CFC1AE",
+          "solid_bg_bottom": "#C3B4A0",
+          "eyebrow": "DECEMBER CALM",
+          "lines": [
+            "how to stay grounded",
+            "when december feels loud"
+          ],
+          "footer": "swipe slowly  →"
+        },
+        {
+          "slide_num": 2,
+          "solid_bg": "#CBBCA8",
+          "solid_bg_bottom": "#BFAF9A",
+          "eyebrow": "01 / 04",
+          "lines": [
+            "say no to one thing",
+            "you only agreed to",
+            "out of guilt."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 3,
+          "solid_bg": "#C7B8A3",
+          "solid_bg_bottom": "#BBAA95",
+          "eyebrow": "02 / 04",
+          "lines": [
+            "leave ten quiet minutes",
+            "between plans so you",
+            "are not always rushing."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 4,
+          "solid_bg": "#C3B49F",
+          "solid_bg_bottom": "#B7A690",
+          "eyebrow": "03 / 04",
+          "lines": [
+            "simple gifts and honest words",
+            "mean more than",
+            "perfect presentation."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 5,
+          "solid_bg": "#BEB09A",
+          "solid_bg_bottom": "#B1A18B",
+          "eyebrow": "04 / 04",
+          "lines": [
+            "protect your peace",
+            "the same way you protect",
+            "your calendar."
+          ],
+          "footer": "save for later  ·  @stillnote.daily"
+        }
+      ],
+      "caption": "Save this if this week is starting to feel louder than you want it to be.",
+      "rendered_files": {
+        "slides": [
+          "rendered/slot3_dec22_grounded_carousel/slide_01.jpg",
+          "rendered/slot3_dec22_grounded_carousel/slide_02.jpg",
+          "rendered/slot3_dec22_grounded_carousel/slide_03.jpg",
+          "rendered/slot3_dec22_grounded_carousel/slide_04.jpg",
+          "rendered/slot3_dec22_grounded_carousel/slide_05.jpg"
+        ],
+        "cover_jpg": "rendered/slot3_dec22_grounded_carousel/slide_01.jpg"
+      }
+    },
+    {
+      "slot": 4,
+      "id": "slot4_dec22_cedar_reel",
+      "scheduled_local": "2026-12-22T17:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Winter Golden Hour",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot4_cedar_vase.jpg",
+      "text_anchor_y": 0.25,
+      "scrim_strength": 0.18,
+      "eyebrow": "LATE AFTERNOON",
+      "lines": [
+        "done is gentler",
+        "than perfect.",
+        "",
+        "close the list for today."
+      ],
+      "caption": "Whatever did not get crossed off today can wait until tomorrow.",
+      "audio_track": "golden_hour.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot4_dec22_cedar_reel.mp4",
+        "preview_jpg": "rendered/slot4_dec22_cedar_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 5,
+      "id": "slot5_dec22_night_reel",
+      "scheduled_local": "2026-12-22T21:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Evening Wind-Down",
+      "is_ai_generated": true,
+      "solid_bg": "#B9A995",
+      "solid_bg_bottom": "#AA9984",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "EVENING NOTE",
+      "lines": [
+        "you are allowed to rest",
+        "even when there is still",
+        "more to do."
+      ],
+      "caption": "Rest is not a reward at the end of the checklist. Sleep well tonight.",
+      "audio_track": "evening_stillness.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot5_dec22_night_reel.mp4",
+        "preview_jpg": "rendered/slot5_dec22_night_reel_preview.jpg"
+      }
+    }
+  ]
+}
