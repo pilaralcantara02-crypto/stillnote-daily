@@ -1,0 +1,201 @@
+{
+  "batch_id": "2026-12-21",
+  "account": "@stillnote.daily",
+  "timezone": "America/Moncton",
+  "status": "approved",
+  "approved": true,
+  "approved_at": "2026-12-18T18:51:43.072241+00:00",
+  "theme": "Winter Solstice & Quiet Christmas Week",
+  "grid_sequence": "Imagen (08:00) -> Fondo liso (11:30) -> Imagen Carrusel (14:30) -> Fondo liso (17:30) -> Imagen (21:00)",
+  "items": [
+    {
+      "slot": 1,
+      "id": "slot1_solstice_morning_reel",
+      "scheduled_local": "2026-12-21T08:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Winter Solstice Morning",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot1_solstice_morning.jpg",
+      "text_anchor_y": 0.34,
+      "scrim_strength": 0.22,
+      "eyebrow": "WINTER SOLSTICE",
+      "lines": [
+        "the shortest day",
+        "of the year is still enough.",
+        "",
+        "move gently today."
+      ],
+      "caption": "Quiet winter light, a warm cup, and permission to go slow on the shortest day of the year.",
+      "audio_track": "morning_warmth.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot1_solstice_morning_reel.mp4",
+        "preview_jpg": "rendered/slot1_solstice_morning_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 2,
+      "id": "slot2_december_pace_reel",
+      "scheduled_local": "2026-12-21T11:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Holiday Rush Decompression",
+      "is_ai_generated": true,
+      "solid_bg": "#D0C2AF",
+      "solid_bg_bottom": "#C3B39E",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "DECEMBER NOTE",
+      "lines": [
+        "this week can feel loud.",
+        "",
+        "you do not have to match",
+        "the rush around you."
+      ],
+      "caption": "You are allowed to keep your own quiet pace, even in the busiest week of December.",
+      "audio_track": "midday_pause.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot2_december_pace_reel.mp4",
+        "preview_jpg": "rendered/slot2_december_pace_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 3,
+      "id": "slot3_christmas_week_carousel",
+      "scheduled_local": "2026-12-21T14:30:00-04:00",
+      "format": "carousel_4x5",
+      "visual_type": "carousel_image_cover",
+      "pillar": "Quiet Christmas Week (Saves)",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot3_notebook_cover.jpg",
+      "scrim_strength": 0.24,
+      "slides": [
+        {
+          "slide_num": 1,
+          "raw_image": "raw/slot3_notebook_cover.jpg",
+          "text_anchor_y": 0.34,
+          "scrim_strength": 0.22,
+          "eyebrow": "HOLIDAY STILLNESS",
+          "lines": [
+            "4 calm reminders",
+            "for christmas week"
+          ],
+          "footer": "swipe slowly  →",
+          "crop_bias": [
+            0.5,
+            0.72
+          ]
+        },
+        {
+          "slide_num": 2,
+          "solid_bg": "#CFC1AE",
+          "solid_bg_bottom": "#C3B4A0",
+          "eyebrow": "01 / 04",
+          "lines": [
+            "presence matters more",
+            "than making everything",
+            "look effortless."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 3,
+          "solid_bg": "#CBBCA8",
+          "solid_bg_bottom": "#BFAF9A",
+          "eyebrow": "02 / 04",
+          "lines": [
+            "it is okay to step outside",
+            "for three quiet minutes",
+            "when a room gets loud."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 4,
+          "solid_bg": "#C6B7A3",
+          "solid_bg_bottom": "#BAAA95",
+          "eyebrow": "03 / 04",
+          "lines": [
+            "you do not have to carry",
+            "everyone else's mood",
+            "this season."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 5,
+          "solid_bg": "#C1B19C",
+          "solid_bg_bottom": "#B4A38D",
+          "eyebrow": "04 / 04",
+          "lines": [
+            "small, quiet joy",
+            "counts just as much",
+            "as big celebrations."
+          ],
+          "footer": "save for this week  ·  @stillnote.daily"
+        }
+      ],
+      "caption": "Save this for any moment this week when the holidays start feeling heavier than they should.",
+      "rendered_files": {
+        "slides": [
+          "rendered/slot3_christmas_week_carousel/slide_01.jpg",
+          "rendered/slot3_christmas_week_carousel/slide_02.jpg",
+          "rendered/slot3_christmas_week_carousel/slide_03.jpg",
+          "rendered/slot3_christmas_week_carousel/slide_04.jpg",
+          "rendered/slot3_christmas_week_carousel/slide_05.jpg"
+        ],
+        "cover_jpg": "rendered/slot3_christmas_week_carousel/slide_01.jpg"
+      }
+    },
+    {
+      "slot": 4,
+      "id": "slot4_meaningful_season_reel",
+      "scheduled_local": "2026-12-21T17:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Low-Pressure Holidays",
+      "is_ai_generated": true,
+      "solid_bg": "#C4B4A0",
+      "solid_bg_bottom": "#B7A691",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "WINTER DUSK",
+      "lines": [
+        "nothing about this season",
+        "needs to be perfect",
+        "to be meaningful."
+      ],
+      "caption": "Warmth is rarely found in perfection.",
+      "audio_track": "golden_hour.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot4_meaningful_season_reel.mp4",
+        "preview_jpg": "rendered/slot4_meaningful_season_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 5,
+      "id": "slot5_solstice_night_reel",
+      "scheduled_local": "2026-12-21T21:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Winter Solstice Night",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot5_solstice_night.jpg",
+      "text_anchor_y": 0.34,
+      "scrim_strength": 0.2,
+      "eyebrow": "SOLSTICE NIGHT",
+      "lines": [
+        "the light begins",
+        "to return tomorrow.",
+        "",
+        "rest gently tonight."
+      ],
+      "caption": "Longest night of the year. Light a candle, exhale slowly, and let yourself rest.",
+      "audio_track": "evening_stillness.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot5_solstice_night_reel.mp4",
+        "preview_jpg": "rendered/slot5_solstice_night_reel_preview.jpg"
+      }
+    }
+  ]
+}
