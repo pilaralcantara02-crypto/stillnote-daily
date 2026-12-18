@@ -28,32 +28,8 @@
       "rendered_files": {
         "video_mp4": "rendered/slot1_morning_reel.mp4",
         "preview_jpg": "rendered/slot1_morning_reel_preview.jpg"
-      }
-    },
-    {
-      "slot": 2,
-      "id": "slot2_micropause_reel",
-      "scheduled_local": "2026-12-19T11:30:00-04:00",
-      "format": "reel_9x16",
-      "visual_type": "minimalist_card",
-      "pillar": "Mid-Morning Micro-Pause",
-      "raw_image": "raw/slot2_pause_card.jpg",
-      "text_anchor_y": 0.44,
-      "scrim_strength": 0.22,
-      "eyebrow": "MICRO-PAUSE",
-      "lines": [
-        "unclench your jaw.",
-        "drop your shoulders.",
-        "",
-        "let your exhale be longer",
-        "than your inhale."
-      ],
-      "caption": "Ten quiet seconds is enough to come back to yourself.\n\n#stillnotedaily #micropause #nervoussystemreset #calmreminders #breathe",
-      "audio_suggestion": "Soft acoustic ambient pad or subtle rain/wind soundscape",
-      "rendered_files": {
-        "video_mp4": "rendered/slot2_micropause_reel.mp4",
-        "preview_jpg": "rendered/slot2_micropause_reel_preview.jpg"
-      }
+      },
+      "is_ai_generated": true
     },
     {
       "slot": 3,
@@ -145,56 +121,9 @@
           "rendered/slot3_afternoon_carousel/slide_05.jpg"
         ],
         "cover_jpg": "rendered/slot3_afternoon_carousel/slide_01.jpg"
-      }
-    },
-    {
-      "slot": 4,
-      "id": "slot4_goldenhour_reel",
-      "scheduled_local": "2026-12-19T17:30:00-04:00",
-      "format": "reel_9x16",
-      "visual_type": "b_roll",
-      "pillar": "Golden Hour Decompression",
-      "raw_image": "raw/slot4_golden_broll.jpg",
-      "text_anchor_y": 0.37,
-      "scrim_strength": 0.2,
-      "eyebrow": "GOLDEN HOUR",
-      "lines": [
-        "leave work where",
-        "work lives.",
-        "",
-        "the rest of the evening",
-        "belongs to you."
-      ],
-      "caption": "Close the tabs. Soften the light. You have done enough for today.\n\n#stillnotedaily #eveningroutine #slowdown #calmreminders #peacefulmind",
-      "audio_suggestion": "Warm golden-hour ambient guitar or soft felt piano",
-      "rendered_files": {
-        "video_mp4": "rendered/slot4_goldenhour_reel.mp4",
-        "preview_jpg": "rendered/slot4_goldenhour_reel_preview.jpg"
-      }
-    },
-    {
-      "slot": 5,
-      "id": "slot5_evening_reel",
-      "scheduled_local": "2026-12-19T21:00:00-04:00",
-      "format": "reel_9x16",
-      "visual_type": "minimalist_card",
-      "pillar": "Evening Wind-Down",
-      "raw_image": "raw/slot5_evening_card.jpg",
-      "text_anchor_y": 0.44,
-      "scrim_strength": 0.14,
-      "eyebrow": "EVENING STILLNESS",
-      "lines": [
-        "nothing else needs",
-        "to be solved tonight.",
-        "",
-        "let today rest."
-      ],
-      "caption": "Tomorrow can wait until morning. Rest well.\n\n#stillnotedaily #nightthoughts #calmreminders #slowliving #quietmind",
-      "audio_suggestion": "Minimalist nocturnal ambient drone or gentle soft piano",
-      "rendered_files": {
-        "video_mp4": "rendered/slot5_evening_reel.mp4",
-        "preview_jpg": "rendered/slot5_evening_reel_preview.jpg"
-      }
+      },
+      "is_ai_generated": true
     }
-  ]
+  ],
+  "note": "Slot 1 (Morning Reel) & Slot 3 (Carousel) ready; add 3 fresh Reels for slots 2, 4, 5 to complete Dec 19."
 }
