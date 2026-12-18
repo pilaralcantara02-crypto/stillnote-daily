@@ -82,21 +82,25 @@ def wait_for_container(container_id: str, token: str, timeout_sec: int = 180) ->
     raise TimeoutError(f"Timed out waiting for container {container_id}: {last_resp}")
 
 
-def publish_reel_binary(ig_id: str, token: str, mp4_path: Path, caption: str) -> dict:
+def publish_reel_binary(ig_id: str, token: str, mp4_path: Path, caption: str, is_ai_generated: bool = True) -> dict:
     if not mp4_path.exists():
         raise FileNotFoundError(f"Missing Reel video: {mp4_path}")
 
     # Step 1: Create resumable Reel container
+    body = {
+        "media_type": "REELS",
+        "upload_type": "resumable",
+        "caption": caption,
+        "share_to_feed": True,
+    }
+    if is_ai_generated:
+        body["is_ai_generated"] = True
+
     create_resp = api_request(
         f"{GRAPH_BASE}/{ig_id}/media",
         method="POST",
         headers={"Authorization": f"Bearer {token}"},
-        json_body={
-            "media_type": "REELS",
-            "upload_type": "resumable",
-            "caption": caption,
-            "share_to_feed": True,
-        },
+        json_body=body,
     )
     container_id = create_resp["id"]
 
@@ -136,15 +140,16 @@ def publish_reel_binary(ig_id: str, token: str, mp4_path: Path, caption: str) ->
         permalink = meta.get("permalink")
     except Exception:
         pass
-    return {"container_id": container_id, "media_id": media_id, "permalink": permalink}
+    return {"container_id": container_id, "media_id": media_id, "permalink": permalink, "is_ai_generated": is_ai_generated}
 
 
-def publish_carousel(ig_id: str, token: str, slide_urls: list[str], caption: str) -> dict:
+def publish_carousel(ig_id: str, token: str, slide_urls: list[str], caption: str, is_ai_generated: bool = True) -> dict:
     if len(slide_urls) < 2:
         raise ValueError("Instagram carousels require at least 2 JPEG image URLs.")
 
     child_ids = []
     for img_url in slide_urls:
+        # Note: Meta requires is_ai_generated on the parent CAROUSEL container only, never on child items.
         c_resp = api_request(
             f"{GRAPH_BASE}/{ig_id}/media",
             method="POST",
@@ -158,15 +163,19 @@ def publish_carousel(ig_id: str, token: str, slide_urls: list[str], caption: str
         wait_for_container(cid, token, timeout_sec=90)
         child_ids.append(cid)
 
+    parent_body = {
+        "media_type": "CAROUSEL",
+        "children": ",".join(child_ids),
+        "caption": caption,
+    }
+    if is_ai_generated:
+        parent_body["is_ai_generated"] = True
+
     parent_resp = api_request(
         f"{GRAPH_BASE}/{ig_id}/media",
         method="POST",
         headers={"Authorization": f"Bearer {token}"},
-        json_body={
-            "media_type": "CAROUSEL",
-            "children": ",".join(child_ids),
-            "caption": caption,
-        },
+        json_body=parent_body,
     )
     parent_id = parent_resp["id"]
     wait_for_container(parent_id, token, timeout_sec=120)
@@ -187,7 +196,7 @@ def publish_carousel(ig_id: str, token: str, slide_urls: list[str], caption: str
         permalink = meta.get("permalink")
     except Exception:
         pass
-    return {"container_id": parent_id, "child_ids": child_ids, "media_id": media_id, "permalink": permalink}
+    return {"container_id": parent_id, "child_ids": child_ids, "media_id": media_id, "permalink": permalink, "is_ai_generated": is_ai_generated}
 
 
 def publish_item(batch_dir: Path, data: dict, item: dict, token: str, ig_id: str, media_base_url: str | None) -> dict:
@@ -196,16 +205,18 @@ def publish_item(batch_dir: Path, data: dict, item: dict, token: str, ig_id: str
 
     fmt = item["format"]
     rendered = item.get("rendered_files", {})
+    is_ai_generated = bool(item.get("is_ai_generated", True))
+
     if fmt == "reel_9x16":
         mp4_path = batch_dir / rendered["video_mp4"]
-        res = publish_reel_binary(ig_id, token, mp4_path, item["caption"])
+        res = publish_reel_binary(ig_id, token, mp4_path, item["caption"], is_ai_generated=is_ai_generated)
     elif fmt == "carousel_4x5":
         if not media_base_url:
             raise RuntimeError(
                 "Carousel slides require public HTTPS JPEG URLs (--media-base-url or STILLNOTE_MEDIA_BASE_URL)."
             )
         slide_urls = [f"{media_base_url.rstrip('/')}/{rel}" for rel in rendered["slides"]]
-        res = publish_carousel(ig_id, token, slide_urls, item["caption"])
+        res = publish_carousel(ig_id, token, slide_urls, item["caption"], is_ai_generated=is_ai_generated)
     else:
         raise ValueError(f"Unsupported format: {fmt}")
 
