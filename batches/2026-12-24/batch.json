@@ -44,8 +44,8 @@
       "pillar": "Midday Warmth",
       "is_ai_generated": true,
       "raw_image": "raw/slot2_eve_cocoa.jpg",
-      "text_anchor_y": 0.34,
-      "scrim_strength": 0.2,
+      "text_anchor_y": 0.41,
+      "scrim_strength": 0.4,
       "eyebrow": "QUIET MOMENT",
       "lines": [
         "pause in the middle",
@@ -54,7 +54,7 @@
         "savor the warmth",
         "already here."
       ],
-      "caption": "Even on Christmas Eve, there is room for a quiet cup and a slow breath.",
+      "caption": "Even on Christmas Eve, there is room for a quiet snowy walk and a slow breath.",
       "audio_track": "midday_pause.m4a",
       "rendered_files": {
         "video_mp4": "rendered/slot2_dec24_cocoa_reel.mp4",

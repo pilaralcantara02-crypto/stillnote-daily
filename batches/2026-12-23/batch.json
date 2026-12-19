@@ -17,8 +17,8 @@
       "pillar": "Slow Winter Morning",
       "is_ai_generated": true,
       "raw_image": "raw/slot1_snowy_tea.jpg",
-      "text_anchor_y": 0.34,
-      "scrim_strength": 0.22,
+      "text_anchor_y": 0.41,
+      "scrim_strength": 0.4,
       "eyebrow": "WINTER MORNING",
       "lines": [
         "step out of hurry.",
@@ -26,7 +26,7 @@
         "step into the season",
         "you want to remember."
       ],
-      "caption": "Snow outside, warm tea inside, and nowhere you need to rush this morning.",
+      "caption": "Quiet snow, frosted pines, and nowhere you need to rush this morning.",
       "audio_track": "morning_warmth.m4a",
       "rendered_files": {
         "video_mp4": "rendered/slot1_dec23_snow_tea_reel.mp4",
