@@ -88,7 +88,10 @@
         "video_mp4": "rendered/slot5_evening_reel.mp4",
         "preview_jpg": "rendered/slot5_evening_reel_preview.jpg"
       },
-      "is_ai_generated": true
+      "is_ai_generated": true,
+      "published_media_id": "18133967590871198",
+      "published_permalink": "https://www.instagram.com/reel/DhHHXYrTY9E/",
+      "published_at_utc": "2026-12-19T01:10:20+00:00"
     }
   ]
 }

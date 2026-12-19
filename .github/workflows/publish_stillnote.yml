@@ -89,8 +89,8 @@ jobs:
           if ! git diff --quiet batches/; then
             git config user.name "stillnote-bot"
             git config user.email "bot@stillnote.daily"
-            git pull --rebase origin main
             git add batches/
             git commit -m "Record published Instagram media IDs"
+            git pull --rebase origin main
             git push
           fi
