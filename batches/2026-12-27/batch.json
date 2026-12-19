@@ -1,0 +1,204 @@
+{
+  "batch_id": "2026-12-27",
+  "account": "@stillnote.daily",
+  "timezone": "America/Moncton",
+  "status": "draft",
+  "approved": false,
+  "approved_at": null,
+  "theme": "The Quiet In-Between Week",
+  "grid_sequence": "Imagen (08:00) -> Fondo liso (11:30) -> Imagen Carrusel (14:30) -> Fondo liso (17:30) -> Imagen (21:00)",
+  "items": [
+    {
+      "slot": 1,
+      "id": "slot1_dec27_sunday_window_reel",
+      "scheduled_local": "2026-12-27T08:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Slow Sunday Morning",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot1_sunday_snow_window.jpg",
+      "motion_effect": "snow",
+      "text_anchor_y": 0.42,
+      "scrim_strength": 0.36,
+      "eyebrow": "SUNDAY STILLNESS",
+      "lines": [
+        "the week between",
+        "christmas and new year",
+        "",
+        "was made for",
+        "moving slowly."
+      ],
+      "caption": "Notice how time softens during these last quiet days of December.\n\nNobody really knows what day it is, and that is the gift. Open a notebook, sip something warm by the window, and let this slow Sunday remind you how peaceful an unhurried life feels.",
+      "audio_track": "morning_warmth.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot1_dec27_sunday_window_reel.mp4",
+        "preview_jpg": "rendered/slot1_dec27_sunday_window_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 2,
+      "id": "slot2_dec27_truth_card",
+      "scheduled_local": "2026-12-27T11:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Relatable Quiet Truth (DM Sends)",
+      "is_ai_generated": true,
+      "solid_bg": "#D0C2AF",
+      "solid_bg_bottom": "#C3B39E",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "GENTLE REMINDER",
+      "lines": [
+        "outgrowing old rush",
+        "feels strange at first.",
+        "",
+        "peace always feels",
+        "quiet before it feels normal."
+      ],
+      "caption": "When you are used to living on adrenaline, calm can feel unfamiliar at first.\n\nStay with the quiet anyway. Slow living is not doing nothing — it is finally letting your nervous system feel safe enough to breathe.\n\nShare this with someone learning to slow down this year.",
+      "audio_track": "midday_pause.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot2_dec27_truth_card.mp4",
+        "preview_jpg": "rendered/slot2_dec27_truth_card_preview.jpg"
+      }
+    },
+    {
+      "slot": 3,
+      "id": "slot3_dec27_inbetween_carousel",
+      "scheduled_local": "2026-12-27T14:30:00-04:00",
+      "format": "carousel_4x5",
+      "visual_type": "carousel_image_cover",
+      "pillar": "Gentle Reflection Prompts (Saves)",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot3_journal_tea_cover.jpg",
+      "scrim_strength": 0.28,
+      "slides": [
+        {
+          "slide_num": 1,
+          "raw_image": "raw/slot3_journal_tea_cover.jpg",
+          "text_anchor_y": 0.38,
+          "scrim_strength": 0.28,
+          "eyebrow": "YEAR-END JOURNAL",
+          "lines": [
+            "4 calm questions",
+            "before the year ends"
+          ],
+          "footer": "swipe slowly  →",
+          "crop_bias": [
+            0.5,
+            0.72
+          ]
+        },
+        {
+          "slide_num": 2,
+          "solid_bg": "#CFC1AE",
+          "solid_bg_bottom": "#C3B4A0",
+          "eyebrow": "01 / 04",
+          "lines": [
+            "what quietly gave you",
+            "energy this year?"
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 3,
+          "solid_bg": "#CBBCA8",
+          "solid_bg_bottom": "#BFAF9A",
+          "eyebrow": "02 / 04",
+          "lines": [
+            "what drained you more",
+            "than you realized",
+            "until you paused?"
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 4,
+          "solid_bg": "#C6B7A3",
+          "solid_bg_bottom": "#BAAA95",
+          "eyebrow": "03 / 04",
+          "lines": [
+            "which ordinary moment",
+            "would you relive",
+            "without changing a thing?"
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 5,
+          "solid_bg": "#C1B19C",
+          "solid_bg_bottom": "#B4A38D",
+          "eyebrow": "04 / 04",
+          "lines": [
+            "what deserves less",
+            "of your worry in 2027?"
+          ],
+          "footer": "save for your journal  ·  @stillnote.daily"
+        }
+      ],
+      "caption": "You do not need a three-hour annual review to honor the year you lived.\n\nSave these four gentle reflection prompts for a quiet afternoon with tea and a notebook before 2027 begins.",
+      "rendered_files": {
+        "slides": [
+          "rendered/slot3_dec27_inbetween_carousel/slide_01.jpg",
+          "rendered/slot3_dec27_inbetween_carousel/slide_02.jpg",
+          "rendered/slot3_dec27_inbetween_carousel/slide_03.jpg",
+          "rendered/slot3_dec27_inbetween_carousel/slide_04.jpg",
+          "rendered/slot3_dec27_inbetween_carousel/slide_05.jpg"
+        ],
+        "cover_jpg": "rendered/slot3_dec27_inbetween_carousel/slide_01.jpg"
+      }
+    },
+    {
+      "slot": 4,
+      "id": "slot4_dec27_card_reel",
+      "scheduled_local": "2026-12-27T17:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Anti-Hustle Reminder",
+      "is_ai_generated": true,
+      "solid_bg": "#C4B4A0",
+      "solid_bg_bottom": "#B7A691",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "QUIET TRUTH",
+      "lines": [
+        "you do not have to",
+        "earn your rest by",
+        "reaching exhaustion first."
+      ],
+      "caption": "Rest works best as a rhythm, not an emergency brake.\n\nIf this quiet Sunday feels slow, let it stay that way. Burnout recovery starts in the small moments you choose softness early.",
+      "audio_track": "golden_hour.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot4_dec27_card_reel.mp4",
+        "preview_jpg": "rendered/slot4_dec27_card_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 5,
+      "id": "slot5_dec27_candle_night_reel",
+      "scheduled_local": "2026-12-27T21:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Candlelit Stillness",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot5_candle_snow_night.jpg",
+      "motion_effect": "warm_glow",
+      "text_anchor_y": 0.42,
+      "scrim_strength": 0.28,
+      "eyebrow": "SUNDAY NIGHT",
+      "lines": [
+        "one soft flame.",
+        "one slow breath.",
+        "",
+        "let tonight hold you",
+        "without asking anything."
+      ],
+      "caption": "Snow outside the window, one quiet candle inside, and zero noise left to carry.\n\nClose the week gently and let your mind settle before sleep.",
+      "audio_track": "evening_stillness.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot5_dec27_candle_night_reel.mp4",
+        "preview_jpg": "rendered/slot5_dec27_candle_night_reel_preview.jpg"
+      }
+    }
+  ]
+}

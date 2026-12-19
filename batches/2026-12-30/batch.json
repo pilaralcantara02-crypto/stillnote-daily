@@ -1,0 +1,196 @@
+{
+  "batch_id": "2026-12-30",
+  "account": "@stillnote.daily",
+  "timezone": "America/Moncton",
+  "status": "draft",
+  "approved": false,
+  "approved_at": null,
+  "theme": "Quiet Gratitude for 2026",
+  "grid_sequence": "Fondo liso (08:00) -> Imagen (11:30) -> Fondo liso Carrusel (14:30) -> Imagen (17:30) -> Fondo liso (21:00)",
+  "items": [
+    {
+      "slot": 1,
+      "id": "slot1_dec30_gratitude_card",
+      "scheduled_local": "2026-12-30T08:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Quiet Gratitude (DM Sends)",
+      "is_ai_generated": true,
+      "solid_bg": "#D1C3B0",
+      "solid_bg_bottom": "#C4B5A0",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "BEFORE THE YEAR ENDS",
+      "lines": [
+        "thank the small days",
+        "that kept you steady",
+        "all year long."
+      ],
+      "caption": "It is rarely the grand moments that hold us together.\n\nIt is the warm coffee, the quiet drive, the friend who checked in, and the ordinary mornings that felt safe. Gratitude does not need to be dramatic to be deep.",
+      "audio_track": "morning_warmth.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot1_dec30_gratitude_card.mp4",
+        "preview_jpg": "rendered/slot1_dec30_gratitude_card_preview.jpg"
+      }
+    },
+    {
+      "slot": 2,
+      "id": "slot2_dec30_snowy_bridge_reel",
+      "scheduled_local": "2026-12-30T11:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Winter Transition Exterior",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot2_snowy_pine_walk.jpg",
+      "motion_effect": "snow",
+      "text_anchor_y": 0.41,
+      "scrim_strength": 0.4,
+      "eyebrow": "BETWEEN YEARS",
+      "lines": [
+        "cross into the new year",
+        "unhurried.",
+        "",
+        "what is meant for you",
+        "will meet you in peace."
+      ],
+      "caption": "One day left before New Year's Eve, and there is no prize for arriving exhausted.\n\nWalk across the bridge into 2027 slowly, grounded, and clear about what protects your calm.",
+      "audio_track": "midday_pause.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot2_dec30_snowy_bridge_reel.mp4",
+        "preview_jpg": "rendered/slot2_dec30_snowy_bridge_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 3,
+      "id": "slot3_dec30_carry_forward_carousel",
+      "scheduled_local": "2026-12-30T14:30:00-04:00",
+      "format": "carousel_4x5",
+      "visual_type": "carousel_solid_cover",
+      "pillar": "What to Carry into 2027 (Saves)",
+      "is_ai_generated": true,
+      "slides": [
+        {
+          "slide_num": 1,
+          "solid_bg": "#CFC1AE",
+          "solid_bg_bottom": "#C3B4A0",
+          "eyebrow": "QUIET INTENTIONS",
+          "lines": [
+            "4 calm things worth",
+            "carrying into 2027"
+          ],
+          "footer": "swipe slowly  →"
+        },
+        {
+          "slide_num": 2,
+          "solid_bg": "#CBBCA8",
+          "solid_bg_bottom": "#BFAF9A",
+          "eyebrow": "01 / 04",
+          "lines": [
+            "slower mornings before",
+            "letting the whole world",
+            "into your head."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 3,
+          "solid_bg": "#C7B8A3",
+          "solid_bg_bottom": "#BBAA95",
+          "eyebrow": "02 / 04",
+          "lines": [
+            "people whose presence",
+            "makes your shoulders",
+            "drop right away."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 4,
+          "solid_bg": "#C3B49F",
+          "solid_bg_bottom": "#B7A690",
+          "eyebrow": "03 / 04",
+          "lines": [
+            "honest boundaries that",
+            "protect your quiet",
+            "without guilt."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 5,
+          "solid_bg": "#BEB09A",
+          "solid_bg_bottom": "#B1A18B",
+          "eyebrow": "04 / 04",
+          "lines": [
+            "the reminder that",
+            "a peaceful life is",
+            "already a rich life."
+          ],
+          "footer": "save for the new year  ·  @stillnote.daily"
+        }
+      ],
+      "caption": "Before writing a list of resolutions, notice what already brought warmth and peace into your days.\n\nSave this calm list or send it to someone you want beside you in 2027.",
+      "rendered_files": {
+        "slides": [
+          "rendered/slot3_dec30_carry_forward_carousel/slide_01.jpg",
+          "rendered/slot3_dec30_carry_forward_carousel/slide_02.jpg",
+          "rendered/slot3_dec30_carry_forward_carousel/slide_03.jpg",
+          "rendered/slot3_dec30_carry_forward_carousel/slide_04.jpg",
+          "rendered/slot3_dec30_carry_forward_carousel/slide_05.jpg"
+        ],
+        "cover_jpg": "rendered/slot3_dec30_carry_forward_carousel/slide_01.jpg"
+      }
+    },
+    {
+      "slot": 4,
+      "id": "slot4_dec30_twilight_tea_reel",
+      "scheduled_local": "2026-12-30T17:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Warmth & Connection",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot4_twilight_tea_window.jpg",
+      "motion_effect": "warm_glow",
+      "text_anchor_y": 0.42,
+      "scrim_strength": 0.28,
+      "eyebrow": "QUIET GRATITUDE",
+      "lines": [
+        "the best part of this year",
+        "was the people who made",
+        "ordinary days feel warm."
+      ],
+      "caption": "Two warm mugs, blue winter twilight outside, and quiet company that never asks you to perform.\n\nSend this to someone who made your 2026 gentler just by being in it.",
+      "audio_track": "golden_hour.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot4_dec30_twilight_tea_reel.mp4",
+        "preview_jpg": "rendered/slot4_dec30_twilight_tea_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 5,
+      "id": "slot5_dec30_night_card",
+      "scheduled_local": "2026-12-30T21:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Eve of New Year's Eve",
+      "is_ai_generated": true,
+      "solid_bg": "#B9A995",
+      "solid_bg_bottom": "#AA9984",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "NIGHT NOTE",
+      "lines": [
+        "one more quiet night",
+        "before we close this year.",
+        "",
+        "rest deeply tonight."
+      ],
+      "caption": "Tomorrow is New Year's Eve. Let tonight be calm, soft, and unhurried.",
+      "audio_track": "evening_stillness.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot5_dec30_night_card.mp4",
+        "preview_jpg": "rendered/slot5_dec30_night_card_preview.jpg"
+      }
+    }
+  ]
+}

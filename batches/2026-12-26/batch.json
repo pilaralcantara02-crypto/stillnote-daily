@@ -1,0 +1,201 @@
+{
+  "batch_id": "2026-12-26",
+  "account": "@stillnote.daily",
+  "timezone": "America/Moncton",
+  "status": "draft",
+  "approved": false,
+  "approved_at": null,
+  "theme": "The Day After Christmas — Deep Exhale",
+  "grid_sequence": "Fondo liso (08:00) -> Imagen (11:30) -> Fondo liso Carrusel (14:30) -> Imagen (17:30) -> Fondo liso (21:00)",
+  "items": [
+    {
+      "slot": 1,
+      "id": "slot1_dec26_exhale_card",
+      "scheduled_local": "2026-12-26T08:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Somatic Reset (DM-Worthy)",
+      "is_ai_generated": true,
+      "solid_bg": "#CFC1AE",
+      "solid_bg_bottom": "#C3B39E",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "MORNING EXHALE",
+      "lines": [
+        "you are not lazy today.",
+        "",
+        "your nervous system is",
+        "finally letting go of december."
+      ],
+      "caption": "Read that twice if you woke up feeling unusually tired after Christmas.\n\nEmotional exhaustion always shows up the moment the house gets quiet again. Let today be slow living at its softest — no productivity guilt, just a genuine nervous system reset.\n\nSend this gentle reminder to someone who needs permission to rest today.",
+      "audio_track": "morning_warmth.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot1_dec26_exhale_card.mp4",
+        "preview_jpg": "rendered/slot1_dec26_exhale_card_preview.jpg"
+      }
+    },
+    {
+      "slot": 2,
+      "id": "slot2_dec26_chair_snow_reel",
+      "scheduled_local": "2026-12-26T11:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Quiet Winter Recovery",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot2_postxmas_morning.jpg",
+      "motion_effect": "snow",
+      "text_anchor_y": 0.42,
+      "scrim_strength": 0.36,
+      "eyebrow": "SLOW MORNING",
+      "lines": [
+        "stay in the soft clothes",
+        "a little longer.",
+        "",
+        "today does not ask",
+        "for your hurry."
+      ],
+      "caption": "There is a quiet magic in the day after Christmas when nobody expects much from you.\n\nKeep the warm mug close, watch the snow drift past the window, and let the pace stay slow. Calm reminders work best when you actually give yourself room to breathe.",
+      "audio_track": "midday_pause.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot2_dec26_chair_snow_reel.mp4",
+        "preview_jpg": "rendered/slot2_dec26_chair_snow_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 3,
+      "id": "slot3_dec26_recovery_carousel",
+      "scheduled_local": "2026-12-26T14:30:00-04:00",
+      "format": "carousel_4x5",
+      "visual_type": "carousel_solid_cover",
+      "pillar": "Post-Holiday Reset (Saves)",
+      "is_ai_generated": true,
+      "slides": [
+        {
+          "slide_num": 1,
+          "solid_bg": "#CFC1AE",
+          "solid_bg_bottom": "#C3B4A0",
+          "eyebrow": "POST-HOLIDAY CALM",
+          "lines": [
+            "4 quiet signs your",
+            "nervous system needs",
+            "a soft day today"
+          ],
+          "footer": "swipe slowly  →"
+        },
+        {
+          "slide_num": 2,
+          "solid_bg": "#CBBCA8",
+          "solid_bg_bottom": "#BFAF9A",
+          "eyebrow": "01 / 04",
+          "lines": [
+            "even small decisions",
+            "feel heavier than",
+            "they usually do."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 3,
+          "solid_bg": "#C7B8A3",
+          "solid_bg_bottom": "#BBAA95",
+          "eyebrow": "02 / 04",
+          "lines": [
+            "you crave silence more",
+            "than conversation right now.",
+            "",
+            "that is recovery, not distance."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 4,
+          "solid_bg": "#C3B49F",
+          "solid_bg_bottom": "#B7A690",
+          "eyebrow": "03 / 04",
+          "lines": [
+            "your shoulders rise",
+            "every time you pick up",
+            "your phone."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 5,
+          "solid_bg": "#BEB09A",
+          "solid_bg_bottom": "#B1A18B",
+          "eyebrow": "04 / 04",
+          "lines": [
+            "rest before you feel",
+            "forced to stop."
+          ],
+          "footer": "save for a quiet reset  ·  @stillnote.daily"
+        }
+      ],
+      "caption": "After weeks of noise, plans, and social energy, your body asks for stillness.\n\nSave this calm reminder for any afternoon when you feel overstimulated and need a gentle nervous system reset without guilt.",
+      "rendered_files": {
+        "slides": [
+          "rendered/slot3_dec26_recovery_carousel/slide_01.jpg",
+          "rendered/slot3_dec26_recovery_carousel/slide_02.jpg",
+          "rendered/slot3_dec26_recovery_carousel/slide_03.jpg",
+          "rendered/slot3_dec26_recovery_carousel/slide_04.jpg",
+          "rendered/slot3_dec26_recovery_carousel/slide_05.jpg"
+        ],
+        "cover_jpg": "rendered/slot3_dec26_recovery_carousel/slide_01.jpg"
+      }
+    },
+    {
+      "slot": 4,
+      "id": "slot4_dec26_pastel_path_reel",
+      "scheduled_local": "2026-12-26T17:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Quiet Winter Exterior",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot4_pastel_winter_path.jpg",
+      "motion_effect": "snow",
+      "text_anchor_y": 0.41,
+      "scrim_strength": 0.4,
+      "eyebrow": "WINTER WALK",
+      "lines": [
+        "you do not need",
+        "a new year's plan yet.",
+        "",
+        "just take today's",
+        "quiet step."
+      ],
+      "caption": "Everyone rushes straight from Christmas into rigid goals and January pressure.\n\nYou are allowed to linger on the snowy path between who you were and who you are becoming. Quiet winter days were made for slow breathing, not rushing ahead.",
+      "audio_track": "golden_hour.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot4_dec26_pastel_path_reel.mp4",
+        "preview_jpg": "rendered/slot4_dec26_pastel_path_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 5,
+      "id": "slot5_dec26_night_card",
+      "scheduled_local": "2026-12-26T21:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Evening Wind-Down",
+      "is_ai_generated": true,
+      "solid_bg": "#B9A995",
+      "solid_bg_bottom": "#AA9984",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "NIGHT NOTE",
+      "lines": [
+        "unclench your jaw.",
+        "put the phone face down.",
+        "",
+        "nothing urgent is",
+        "waiting for you tonight."
+      ],
+      "caption": "A ten-second somatic reset before sleep.\n\nDrop your shoulders, soften your eyes, and let the quiet of the night do its work. Tomorrow can arrive at its own pace.",
+      "audio_track": "evening_stillness.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot5_dec26_night_card.mp4",
+        "preview_jpg": "rendered/slot5_dec26_night_card_preview.jpg"
+      }
+    }
+  ]
+}

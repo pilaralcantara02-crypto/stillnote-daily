@@ -215,24 +215,47 @@ def resolve_ambient_audio(slot: int, item: dict) -> Path | None:
     return candidate if candidate.exists() else None
 
 
-def render_reel_mp4(bg_path: Path, overlay_path: Path, out_mp4: Path, duration: float = 6.5, fps: int = 30, audio_path: Path | None = None):
+def make_snow_tile(out_path: Path, width: int = 1080, height: int = 1920, seed: int = 42) -> Path:
+    """Create a seamless double-height RGBA bokeh snowflake strip for gentle vertical drifting."""
+    import random
+    rng = random.Random(seed)
+    tile = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(tile)
+    # 75 delicate, varied-depth snowflakes
+    for _ in range(75):
+        x = rng.randint(10, width - 10)
+        y = rng.randint(10, height - 10)
+        r = rng.choice([2, 2, 3, 3, 4, 5])
+        alpha = rng.randint(75, 165)
+        draw.ellipse((x - r, y - r, x + r, y + r), fill=(255, 254, 250, alpha))
+    tile = tile.filter(ImageFilter.GaussianBlur(radius=1.6))
+    strip = Image.new("RGBA", (width, height * 2), (0, 0, 0, 0))
+    strip.paste(tile, (0, 0))
+    strip.paste(tile, (0, height))
+    strip.save(out_path)
+    return out_path
+
+
+def render_reel_mp4(
+    bg_path: Path,
+    overlay_path: Path,
+    out_mp4: Path,
+    duration: float = 6.5,
+    fps: int = 30,
+    audio_path: Path | None = None,
+    motion_effect: str | None = None,
+):
     """
     Convert a 9:16 image + transparent typography overlay into an Instagram-ready Reel .mp4:
     - 1080x1920, 30 fps, H.264 High Profile, yuv420p, +faststart
     - Gentle smooth zoom-in (1.00 -> 1.045) on the background
-    - Crisp typography overlay with soft 0.55s fade-in
+    - Optional subtle atmospheric micro-motion ('snow' or 'warm_glow')
+    - Crisp typography overlay visible from frame 0.0s
     - Warm soft ambient AAC stereo track (or clean silent AAC fallback if none found)
     """
     total_frames = int(round(duration * fps))
     zoom_step = 0.045 / total_frames
-    filter_complex = (
-        f"[0:v]scale=2160:3840:flags=lanczos,"
-        f"zoompan=z='min(1.0+on*{zoom_step:.6f},1.045)':"
-        f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
-        f"d={total_frames}:s=1080x1920:fps={fps},format=rgba[bg];"
-        f"[1:v]format=rgba[txt];"
-        f"[bg][txt]overlay=0:0:shortest=1,format=yuv420p[v]"
-    )
+
     cmd = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-loop", "1", "-i", str(bg_path),
@@ -242,6 +265,42 @@ def render_reel_mp4(bg_path: Path, overlay_path: Path, out_mp4: Path, duration: 
         cmd += ["-stream_loop", "-1", "-i", str(audio_path)]
     else:
         cmd += ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"]
+
+    snow_path = None
+    if motion_effect == "snow":
+        snow_path = bg_path.parent / "_snow_strip.png"
+        if not snow_path.exists():
+            make_snow_tile(snow_path)
+        cmd += ["-loop", "1", "-i", str(snow_path)]
+        filter_complex = (
+            f"[0:v]scale=2160:3840:flags=lanczos,"
+            f"zoompan=z='min(1.0+on*{zoom_step:.6f},1.045)':"
+            f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+            f"d={total_frames}:s=1080x1920:fps={fps},format=rgba[bg];"
+            f"[3:v]format=rgba[sn];"
+            f"[bg][sn]overlay=x='0':y='-1920+mod(t*72,1920)':shortest=1[bgsn];"
+            f"[1:v]format=rgba[txt];"
+            f"[bgsn][txt]overlay=0:0:shortest=1,format=yuv420p[v]"
+        )
+    elif motion_effect == "warm_glow":
+        filter_complex = (
+            f"[0:v]scale=2160:3840:flags=lanczos,"
+            f"zoompan=z='min(1.0+on*{zoom_step:.6f},1.045)':"
+            f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+            f"d={total_frames}:s=1080x1920:fps={fps},"
+            f"eq=brightness='0.015*sin(2*PI*t/3.0)':eval=frame,format=rgba[bg];"
+            f"[1:v]format=rgba[txt];"
+            f"[bg][txt]overlay=0:0:shortest=1,format=yuv420p[v]"
+        )
+    else:
+        filter_complex = (
+            f"[0:v]scale=2160:3840:flags=lanczos,"
+            f"zoompan=z='min(1.0+on*{zoom_step:.6f},1.045)':"
+            f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+            f"d={total_frames}:s=1080x1920:fps={fps},format=rgba[bg];"
+            f"[1:v]format=rgba[txt];"
+            f"[bg][txt]overlay=0:0:shortest=1,format=yuv420p[v]"
+        )
 
     cmd += [
         "-filter_complex", filter_complex,
@@ -375,8 +434,9 @@ def render_batch(batch_dir: Path):
             comp.convert("RGB").save(preview_jpg, quality=94)
 
             audio_track = resolve_ambient_audio(slot, item)
-            print(f"[Slot {slot}] Rendering Reel MP4 -> {reel_mp4.name} (audio={audio_track.name if audio_track else 'silent'}) ...")
-            render_reel_mp4(bg_layer_path, overlay_path, reel_mp4, duration=6.5, fps=30, audio_path=audio_track)
+            motion_fx = item.get("motion_effect")
+            print(f"[Slot {slot}] Rendering Reel MP4 -> {reel_mp4.name} (audio={audio_track.name if audio_track else 'silent'}, fx={motion_fx or 'zoom'}) ...")
+            render_reel_mp4(bg_layer_path, overlay_path, reel_mp4, duration=6.5, fps=30, audio_path=audio_track, motion_effect=motion_fx)
 
             item["rendered_files"] = {
                 "video_mp4": str(reel_mp4.relative_to(batch_dir)),
