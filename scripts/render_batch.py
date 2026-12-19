@@ -17,14 +17,14 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 FONT_DIR = Path("/usr/share/fonts/opentype/inter")
-FONT_BODY = FONT_DIR / "InterDisplay-Light.otf"
-FONT_BODY_REG = FONT_DIR / "InterDisplay-Regular.otf"
-FONT_LABEL = FONT_DIR / "Inter-Regular.otf"
+FONT_BODY = FONT_DIR / "InterDisplay-SemiBold.otf"
+FONT_BODY_REG = FONT_DIR / "InterDisplay-SemiBold.otf"
+FONT_LABEL = FONT_DIR / "Inter-Medium.otf"
 
-TEXT_COLOR = (252, 251, 248, 252)      # #FCFBF8 warm crisp white
-LABEL_COLOR = (252, 251, 248, 232)     # softly translucent warm white with crisp legibility
-SHADOW_COLOR = (34, 26, 18, 140)       # subtle warm espresso shadow
-SCRIM_RGB = (42, 33, 24)               # warm taupe scrim for bright backgrounds
+TEXT_COLOR = (255, 254, 251, 255)      # #FFFEFB crisp pure warm white
+LABEL_COLOR = (255, 254, 251, 240)     # high-contrast warm white for eyebrow/footer
+SHADOW_COLOR = (26, 19, 13, 190)       # crisp warm espresso shadow for grid legibility
+SCRIM_RGB = (38, 29, 20)               # warm taupe scrim for bright backgrounds
 
 
 def fit_crop(img: Image.Image, target_w: int, target_h: int, bias=(0.5, 0.5)) -> Image.Image:
@@ -49,7 +49,7 @@ def fit_crop(img: Image.Image, target_w: int, target_h: int, bias=(0.5, 0.5)) ->
 
 
 def apply_soft_scrim(base: Image.Image, center_y_ratio: float, strength: float) -> Image.Image:
-    """Apply a very gentle elliptical warm scrim behind the text area for effortless legibility."""
+    """Apply a gentle elliptical warm scrim behind the text area for effortless legibility."""
     if strength <= 0:
         return base.convert("RGBA")
     w, h = base.size
@@ -57,8 +57,8 @@ def apply_soft_scrim(base: Image.Image, center_y_ratio: float, strength: float) 
     mask = Image.new("L", (mw, mh), 0)
     cx = mw * 0.50
     cy = mh * center_y_ratio
-    rx = mw * 0.62
-    ry = mh * 0.34
+    rx = mw * 0.68
+    ry = mh * 0.36
     max_alpha = int(round(255 * strength))
     px = mask.load()
     for y in range(mh):
@@ -78,6 +78,13 @@ def apply_soft_scrim(base: Image.Image, center_y_ratio: float, strength: float) 
     return out
 
 
+def measure_tracked_width(draw: ImageDraw.ImageDraw, text: str, font, tracking: float = 0.0) -> float:
+    if not text:
+        return 0.0
+    widths = [draw.textlength(ch, font=font) for ch in text]
+    return sum(widths) + tracking * max(0, len(text) - 1)
+
+
 def draw_tracked_text(draw: ImageDraw.ImageDraw, pos, text: str, font, fill, tracking: float = 0.0, anchor_center=True):
     """Draw single-line text with optional letter tracking."""
     if not text:
@@ -91,6 +98,28 @@ def draw_tracked_text(draw: ImageDraw.ImageDraw, pos, text: str, font, fill, tra
         x += widths[idx] + tracking
 
 
+def auto_fit_body_size(
+    draw: ImageDraw.ImageDraw,
+    lines: list[str],
+    target_size: int,
+    max_width: float,
+    min_size: int = 60,
+    tracking: float = 0.4,
+) -> int:
+    """Pick the largest readable body font size <= target_size that keeps all lines within max_width."""
+    non_empty = [ln for ln in lines if ln.strip()]
+    if not non_empty:
+        return target_size
+    size = target_size
+    while size > min_size:
+        font = ImageFont.truetype(str(FONT_BODY_REG), size)
+        widest = max(measure_tracked_width(draw, ln, font, tracking=tracking) for ln in non_empty)
+        if widest <= max_width:
+            return size
+        size -= 2
+    return min_size
+
+
 def build_text_overlay(
     width: int,
     height: int,
@@ -101,58 +130,65 @@ def build_text_overlay(
     safe_left: int,
     safe_right: int,
     footer_y: int | None = None,
-    body_size: int = 58,
-    eyebrow_size: int = 23,
-    footer_size: int = 23,
+    body_size: int = 88,
+    eyebrow_size: int = 30,
+    footer_size: int = 28,
+    shadow_alpha: int = 190,
 ) -> Image.Image:
-    """Create a transparent RGBA typography overlay with subtle warm Gaussian shadow."""
+    """Create a transparent RGBA typography overlay sized for crisp readability on Instagram's 3:4 profile grid."""
     shadow_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     text_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     s_draw = ImageDraw.Draw(shadow_layer)
     t_draw = ImageDraw.Draw(text_layer)
+    shadow_col = (SHADOW_COLOR[0], SHADOW_COLOR[1], SHADOW_COLOR[2], shadow_alpha)
 
-    body_font = ImageFont.truetype(str(FONT_BODY_REG), body_size)
+    # Dead-center horizontally so the 3:4 profile grid tile is optically balanced,
+    # while bounding width by the stricter side margin so Reel UI icons stay clear.
+    max_side_margin = max(safe_left, safe_right)
+    max_text_w = width - 2 * max_side_margin
+    safe_center_x = width / 2.0
+
+    fitted_body_size = auto_fit_body_size(t_draw, lines, target_size=body_size, max_width=max_text_w, min_size=58, tracking=0.4)
+    body_font = ImageFont.truetype(str(FONT_BODY_REG), fitted_body_size)
     eyebrow_font = ImageFont.truetype(str(FONT_LABEL), eyebrow_size)
     footer_font = ImageFont.truetype(str(FONT_LABEL), footer_size)
 
-    # Center text optically inside horizontal safe margins
-    safe_center_x = (safe_left + (width - safe_right)) / 2.0
-    line_step = int(round(body_size * 1.42))
-    blank_step = int(round(body_size * 0.72))
+    line_step = int(round(fitted_body_size * 1.28))
+    blank_step = int(round(fitted_body_size * 0.62))
 
     # Measure total block height
     block_heights = [blank_step if line.strip() == "" else line_step for line in lines]
     total_body_h = sum(block_heights)
-    eyebrow_gap = 56 if eyebrow else 0
-    inline_footer_h = (52 + footer_size) if (footer and footer_y is None) else 0
+    eyebrow_gap = 64 if eyebrow else 0
+    inline_footer_h = (60 + footer_size) if (footer and footer_y is None) else 0
     total_h = total_body_h + (eyebrow_size + eyebrow_gap if eyebrow else 0) + inline_footer_h
 
     start_y = int(round(height * anchor_y_ratio - total_h / 2.0))
 
     cur_y = start_y
     if eyebrow:
-        draw_tracked_text(s_draw, (safe_center_x, cur_y + 3), eyebrow.upper(), eyebrow_font, SHADOW_COLOR, tracking=5.5)
-        draw_tracked_text(t_draw, (safe_center_x, cur_y), eyebrow.upper(), eyebrow_font, LABEL_COLOR, tracking=5.5)
-        line_y = cur_y + eyebrow_size + 22
-        half_len = 26
-        s_draw.line([(safe_center_x - half_len, line_y + 2), (safe_center_x + half_len, line_y + 2)], fill=(34, 26, 18, 90), width=2)
-        t_draw.line([(safe_center_x - half_len, line_y), (safe_center_x + half_len, line_y)], fill=(252, 251, 248, 160), width=2)
+        draw_tracked_text(s_draw, (safe_center_x, cur_y + 4), eyebrow.upper(), eyebrow_font, shadow_col, tracking=5.2)
+        draw_tracked_text(t_draw, (safe_center_x, cur_y), eyebrow.upper(), eyebrow_font, LABEL_COLOR, tracking=5.2)
+        line_y = cur_y + eyebrow_size + 24
+        half_len = 34
+        s_draw.line([(safe_center_x - half_len, line_y + 3), (safe_center_x + half_len, line_y + 3)], fill=(26, 19, 13, min(120, shadow_alpha)), width=3)
+        t_draw.line([(safe_center_x - half_len, line_y), (safe_center_x + half_len, line_y)], fill=(255, 254, 251, 185), width=3)
         cur_y += eyebrow_size + eyebrow_gap
 
     for line in lines:
         if line.strip() == "":
             cur_y += blank_step
             continue
-        draw_tracked_text(s_draw, (safe_center_x, cur_y + 4), line, body_font, SHADOW_COLOR, tracking=0.8)
-        draw_tracked_text(t_draw, (safe_center_x, cur_y), line, body_font, TEXT_COLOR, tracking=0.8)
+        draw_tracked_text(s_draw, (safe_center_x, cur_y + 5), line, body_font, shadow_col, tracking=0.4)
+        draw_tracked_text(t_draw, (safe_center_x, cur_y), line, body_font, TEXT_COLOR, tracking=0.4)
         cur_y += line_step
 
     if footer:
-        fy = (cur_y + 44) if footer_y is None else footer_y
-        draw_tracked_text(s_draw, (safe_center_x, fy + 3), footer, footer_font, SHADOW_COLOR, tracking=3.2)
-        draw_tracked_text(t_draw, (safe_center_x, fy), footer, footer_font, LABEL_COLOR, tracking=3.2)
+        fy = (cur_y + 48) if footer_y is None else footer_y
+        draw_tracked_text(s_draw, (safe_center_x, fy + 4), footer, footer_font, shadow_col, tracking=2.6)
+        draw_tracked_text(t_draw, (safe_center_x, fy), footer, footer_font, LABEL_COLOR, tracking=2.6)
 
-    blurred_shadow = shadow_layer.filter(ImageFilter.GaussianBlur(radius=9))
+    blurred_shadow = shadow_layer.filter(ImageFilter.GaussianBlur(radius=11))
     combined = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     combined.alpha_composite(blurred_shadow)
     combined.alpha_composite(text_layer)
@@ -304,8 +340,11 @@ def render_batch(batch_dir: Path):
         if fmt == "reel_9x16":
             w, h = 1080, 1920
             bg = load_bg(batch_dir, item, w, h, bias=(0.5, 0.5))
-            anchor_y = float(item.get("text_anchor_y", 0.43))
-            scrim_strength = float(item.get("scrim_strength", 0.20 if not item.get("solid_bg") else 0.0))
+            raw_anchor = float(item.get("text_anchor_y", 0.45))
+            # Keep text nicely inside Instagram's 3:4 profile grid center crop (y=240..1680)
+            anchor_y = max(0.41, min(raw_anchor, 0.50))
+            base_scrim = float(item.get("scrim_strength", 0.28 if not item.get("solid_bg") else 0.0))
+            scrim_strength = max(base_scrim, 0.28) if not item.get("solid_bg") else 0.0
             bg_scrim = apply_soft_scrim(bg, anchor_y, scrim_strength).convert("RGB")
 
             bg_layer_path = tmp_dir / f"{item_id}_bg.png"
@@ -321,12 +360,13 @@ def render_batch(batch_dir: Path):
                 lines=item["lines"],
                 footer="@stillnote.daily",
                 anchor_y_ratio=anchor_y,
-                safe_left=115,
-                safe_right=165,
+                safe_left=110,
+                safe_right=125,
                 footer_y=None,
-                body_size=56,
-                eyebrow_size=22,
-                footer_size=21,
+                body_size=88,
+                eyebrow_size=30,
+                footer_size=28,
+                shadow_alpha=145 if item.get("solid_bg") else 190,
             )
             overlay.save(overlay_path)
 
@@ -363,8 +403,10 @@ def render_batch(batch_dir: Path):
                     raw_img = Image.open(batch_dir / slide_spec["raw_image"]).convert("RGB")
                     bg = fit_crop(raw_img, w, h, bias=bias)
 
-                scrim_strength = float(slide.get("scrim_strength", 0.0 if is_solid else item.get("scrim_strength", 0.22)))
-                anchor_y = float(slide.get("text_anchor_y", 0.46 if is_solid else 0.34))
+                base_scrim = float(slide.get("scrim_strength", 0.0 if is_solid else item.get("scrim_strength", 0.28)))
+                scrim_strength = 0.0 if is_solid else max(base_scrim, 0.28)
+                raw_anchor = float(slide.get("text_anchor_y", 0.46 if is_solid else 0.42))
+                anchor_y = max(0.36, min(raw_anchor, 0.50))
                 bg_scrim = apply_soft_scrim(bg, anchor_y, scrim_strength)
                 overlay = build_text_overlay(
                     width=w,
@@ -373,12 +415,13 @@ def render_batch(batch_dir: Path):
                     lines=slide["lines"],
                     footer=slide.get("footer", "@stillnote.daily"),
                     anchor_y_ratio=anchor_y,
-                    safe_left=110,
-                    safe_right=110,
-                    footer_y=1180 if is_solid else None,
-                    body_size=56 if snum == 1 else 52,
-                    eyebrow_size=22,
-                    footer_size=22,
+                    safe_left=120,
+                    safe_right=120,
+                    footer_y=1175 if is_solid else None,
+                    body_size=82 if snum == 1 else 74,
+                    eyebrow_size=28,
+                    footer_size=26,
+                    shadow_alpha=145 if is_solid else 190,
                 )
                 bg_scrim.alpha_composite(overlay)
                 slide_out = carousel_dir / f"slide_{snum:02d}.jpg"
