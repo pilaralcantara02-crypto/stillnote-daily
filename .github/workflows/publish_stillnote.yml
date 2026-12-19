@@ -2,14 +2,20 @@ name: Publish Due @stillnote.daily Slots (Moncton)
 
 on:
   schedule:
-    # Targeted America/Moncton (AST = UTC-4) windows + 20-min backup to minimize GitHub cron throttling:
-    # 08:00 AST = 12:00 UTC | 11:30 AST = 15:30 UTC | 14:30 AST = 18:30 UTC
-    # 17:30 AST = 21:30 UTC | 21:00 AST = 01:00 UTC (+1d)
-    - cron: "0,20 12 * * *"
-    - cron: "30,50 15 * * *"
-    - cron: "30,50 18 * * *"
-    - cron: "30,50 21 * * *"
-    - cron: "0,20 1 * * *"
+    # Off-peak pre-wake 19 min before each America/Moncton (AST = UTC-4) slot + backup 7 min after.
+    # ig_publish.py --wait-window 22 sleeps until the exact scheduled minute so GitHub cron jitter is absorbed!
+    # 08:00 AST = 12:00 UTC -> pre-wake 11:41 UTC, backup 12:07 UTC
+    - cron: "41 11 * * *"
+    - cron: "7 12 * * *"
+    # 11:30 AST = 15:30 UTC -> pre-wake 15:11 UTC, backup 15:37 UTC
+    - cron: "11,37 15 * * *"
+    # 14:30 AST = 18:30 UTC -> pre-wake 18:11 UTC, backup 18:37 UTC
+    - cron: "11,37 18 * * *"
+    # 17:30 AST = 21:30 UTC -> pre-wake 21:11 UTC, backup 21:37 UTC
+    - cron: "11,37 21 * * *"
+    # 21:00 AST = 01:00 UTC (+1d) -> pre-wake 00:41 UTC, backup 01:07 UTC
+    - cron: "41 0 * * *"
+    - cron: "7 1 * * *"
   workflow_dispatch:
     inputs:
       verify_only:
@@ -21,9 +27,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: stillnote-publish
+  cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -37,7 +48,7 @@ jobs:
           STILLNOTE_API_TOKEN: ${{ secrets.STILLNOTE_API_TOKEN }}
         run: |
           if [ -z "$STILLNOTE_API_TOKEN" ]; then
-            echo "STILLNOTE_API_TOKEN secret is not configured yet. Add it under Settings -> Secrets and variables -> Actions."
+            echo "STILLNOTE_API_TOKEN secret is not configured yet."
             exit 0
           fi
 
@@ -59,11 +70,16 @@ jobs:
           if [ -z "$STILLNOTE_API_TOKEN" ]; then
             exit 0
           fi
+          WAIT_MIN="22"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            WAIT_MIN="0"
+          fi
           for batch_dir in batches/*/; do
             if [ -f "${batch_dir}batch.json" ]; then
               batch_name=$(basename "$batch_dir")
               python3 scripts/ig_publish.py publish-due "$batch_dir" \
-                --media-base-url "${STILLNOTE_MEDIA_BASE_URL}/${batch_name}"
+                --media-base-url "${STILLNOTE_MEDIA_BASE_URL}/${batch_name}" \
+                --wait-window "$WAIT_MIN"
             fi
           done
 
@@ -73,6 +89,7 @@ jobs:
           if ! git diff --quiet batches/; then
             git config user.name "stillnote-bot"
             git config user.email "bot@stillnote.daily"
+            git pull --rebase origin main
             git add batches/
             git commit -m "Record published Instagram media IDs"
             git push

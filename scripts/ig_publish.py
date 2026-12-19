@@ -346,6 +346,29 @@ def cmd_publish_due(args):
         return
 
     now_moncton = datetime.now(MONCTON_TZ)
+    wait_window_sec = max(0, int(getattr(args, "wait_window", 0)) * 60)
+
+    # Check if an approved unpublished slot is within wait_window_sec in the near future
+    upcoming = []
+    due_now = []
+    for item in data["items"]:
+        if item.get("published_media_id"):
+            continue
+        sched = datetime.fromisoformat(item["scheduled_local"]).astimezone(MONCTON_TZ)
+        delta = (sched - now_moncton).total_seconds()
+        if delta <= 0:
+            due_now.append((sched, item))
+        elif wait_window_sec > 0 and delta <= wait_window_sec:
+            upcoming.append((delta, sched, item))
+
+    if not due_now and upcoming and not args.dry_run:
+        upcoming.sort(key=lambda x: x[0])
+        sleep_sec = upcoming[0][0]
+        target_str = upcoming[0][1].isoformat()
+        print(f"Pre-woken early: waiting {sleep_sec:.1f}s until exact Moncton slot {target_str} ...", flush=True)
+        time.sleep(sleep_sec + 1.0)
+        now_moncton = datetime.now(MONCTON_TZ)
+
     token = get_token() if not args.dry_run else ""
     ig_id = get_ig_user_id(token) if not args.dry_run else "DRY_RUN"
 
@@ -394,6 +417,7 @@ def main():
     p_due = sub.add_parser("publish-due", help="Publish all approved slots due at or before current Moncton time")
     p_due.add_argument("batch_dir", type=Path)
     p_due.add_argument("--media-base-url", default=os.environ.get("STILLNOTE_MEDIA_BASE_URL"))
+    p_due.add_argument("--wait-window", type=int, default=0, help="Wait up to N minutes if a slot is about to become due")
     p_due.add_argument("--dry-run", action="store_true")
     p_due.set_defaults(func=cmd_publish_due)
 
