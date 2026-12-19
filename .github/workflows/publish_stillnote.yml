@@ -59,6 +59,8 @@ jobs:
         run: |
           if [ -n "$STILLNOTE_API_TOKEN" ]; then
             python3 scripts/ig_publish.py verify
+            echo "=== LIVE INSIGHTS ==="
+            python3 scripts/ig_publish.py insights --limit 10
           fi
 
       - name: Publish due approved slots in America/Moncton

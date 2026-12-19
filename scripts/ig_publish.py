@@ -401,12 +401,63 @@ def cmd_refresh_token(_args):
     }, indent=2))
 
 
+def cmd_insights(args):
+    token = get_token()
+    info = get_account_info(token)
+    ig_id = str(info.get("id") or get_ig_user_id(token))
+    limit = int(getattr(args, "limit", 10))
+    media_resp = api_request(
+        f"{GRAPH_BASE}/{ig_id}/media?fields=id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count&limit={limit}",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    items_out = []
+    for m in media_resp.get("data", []):
+        mid = m["id"]
+        mtype = m.get("media_product_type") or m.get("media_type")
+        metrics_data = {}
+        # Try v26.0 unified metrics (views, reach, likes, comments, saved, shares, total_interactions)
+        for metric_set in (
+            "views,reach,saved,shares,total_interactions",
+            "reach,saved,shares",
+        ):
+            try:
+                ins = api_request(
+                    f"{GRAPH_BASE}/{mid}/insights?metric={metric_set}",
+                    headers={"Authorization": f"Bearer {token}"},
+                )
+                for entry in ins.get("data", []):
+                    vals = entry.get("values") or []
+                    if vals:
+                        metrics_data[entry["name"]] = vals[0].get("value")
+                break
+            except Exception as e:
+                metrics_data["_note"] = str(e)[:180]
+        items_out.append({
+            "id": mid,
+            "timestamp": m.get("timestamp"),
+            "type": mtype,
+            "permalink": m.get("permalink"),
+            "likes": m.get("like_count"),
+            "comments": m.get("comments_count"),
+            "insights": metrics_data,
+            "caption_preview": (m.get("caption") or "").replace("\n", " ")[:70],
+        })
+    print(json.dumps({
+        "account": info,
+        "recent_media": items_out,
+    }, indent=2, ensure_ascii=False))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Official Meta Instagram API publisher for @stillnote.daily")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_ver = sub.add_parser("verify", help="Verify IG token, username, and 24h publishing quota")
     p_ver.set_defaults(func=cmd_verify)
+
+    p_ins = sub.add_parser("insights", help="Fetch live reach, views, likes, saves, and shares for recent posts")
+    p_ins.add_argument("--limit", type=int, default=10)
+    p_ins.set_defaults(func=cmd_insights)
 
     p_slot = sub.add_parser("publish-slot", help="Publish a single approved slot immediately")
     p_slot.add_argument("batch_dir", type=Path)
