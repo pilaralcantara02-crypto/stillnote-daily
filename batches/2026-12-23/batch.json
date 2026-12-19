@@ -2,9 +2,9 @@
   "batch_id": "2026-12-23",
   "account": "@stillnote.daily",
   "timezone": "America/Moncton",
-  "status": "draft",
-  "approved": false,
-  "approved_at": null,
+  "status": "approved",
+  "approved": true,
+  "approved_at": "2026-12-19T15:11:10.873561+00:00",
   "theme": "Quiet Pre-Christmas Eve",
   "grid_sequence": "Imagen (08:00) -> Fondo liso (11:30) -> Imagen Carrusel (14:30) -> Fondo liso (17:30) -> Imagen (21:00)",
   "items": [

@@ -2,9 +2,9 @@
   "batch_id": "2026-12-22",
   "account": "@stillnote.daily",
   "timezone": "America/Moncton",
-  "status": "draft",
-  "approved": false,
-  "approved_at": null,
+  "status": "approved",
+  "approved": true,
+  "approved_at": "2026-12-19T15:11:10.873561+00:00",
   "theme": "Slowing Down Before Christmas",
   "grid_sequence": "Fondo liso (08:00) -> Imagen (11:30) -> Fondo liso Carrusel (14:30) -> Imagen (17:30) -> Fondo liso (21:00)",
   "items": [
