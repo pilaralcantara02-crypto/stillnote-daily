@@ -16,8 +16,8 @@
       "visual_type": "solid_minimalist_card",
       "pillar": "Sunday Ease",
       "is_ai_generated": true,
-      "solid_bg": "#D1C3B0",
-      "solid_bg_bottom": "#C4B5A0",
+      "solid_bg": "#CBB798",
+      "solid_bg_bottom": "#B79F7D",
       "text_anchor_y": 0.45,
       "scrim_strength": 0.0,
       "eyebrow": "SUNDAY MORNING",
@@ -32,7 +32,9 @@
       "rendered_files": {
         "video_mp4": "rendered/slot1_jan03_sunday_card.mp4",
         "preview_jpg": "rendered/slot1_jan03_sunday_card_preview.jpg"
-      }
+      },
+      "festive_sparkles": true,
+      "motion_effect": "sparkle"
     },
     {
       "slot": 2,
@@ -43,7 +45,7 @@
       "pillar": "Quiet Winter Exterior",
       "is_ai_generated": true,
       "raw_image": "raw/slot2_pastel_forest_bridge.jpg",
-      "motion_effect": "snow",
+      "motion_effect": "sparkle",
       "text_anchor_y": 0.41,
       "scrim_strength": 0.4,
       "eyebrow": "MIDDAY CALM",
@@ -57,7 +59,8 @@
       "rendered_files": {
         "video_mp4": "rendered/slot2_jan03_forest_bridge_reel.mp4",
         "preview_jpg": "rendered/slot2_jan03_forest_bridge_reel_preview.jpg"
-      }
+      },
+      "festive_sparkles": true
     },
     {
       "slot": 3,
@@ -70,20 +73,21 @@
       "slides": [
         {
           "slide_num": 1,
-          "solid_bg": "#CFC1AE",
-          "solid_bg_bottom": "#C3B4A0",
+          "solid_bg": "#C8B495",
+          "solid_bg_bottom": "#B69F7E",
           "eyebrow": "SUNDAY RESET",
           "lines": [
             "how to return from",
             "rest without losing",
             "your calm"
           ],
-          "footer": "swipe slowly  →"
+          "footer": "swipe slowly  →",
+          "festive_sparkles": true
         },
         {
           "slide_num": 2,
-          "solid_bg": "#CBBCA8",
-          "solid_bg_bottom": "#BFAF9A",
+          "solid_bg": "#C8B495",
+          "solid_bg_bottom": "#B69F7E",
           "eyebrow": "01 / 04",
           "lines": [
             "pick three priorities",
@@ -94,8 +98,8 @@
         },
         {
           "slide_num": 3,
-          "solid_bg": "#C7B8A3",
-          "solid_bg_bottom": "#BBAA95",
+          "solid_bg": "#C8B495",
+          "solid_bg_bottom": "#B69F7E",
           "eyebrow": "02 / 04",
           "lines": [
             "keep one slow habit",
@@ -106,8 +110,8 @@
         },
         {
           "slide_num": 4,
-          "solid_bg": "#C3B49F",
-          "solid_bg_bottom": "#B7A690",
+          "solid_bg": "#C8B495",
+          "solid_bg_bottom": "#B69F7E",
           "eyebrow": "03 / 04",
           "lines": [
             "answer messages in",
@@ -118,8 +122,8 @@
         },
         {
           "slide_num": 5,
-          "solid_bg": "#BEB09A",
-          "solid_bg_bottom": "#B1A18B",
+          "solid_bg": "#C8B495",
+          "solid_bg_bottom": "#B69F7E",
           "eyebrow": "04 / 04",
           "lines": [
             "ease back in.",
@@ -127,7 +131,8 @@
             "nobody needs you at",
             "100% by 9 a.m."
           ],
-          "footer": "save for monday  ·  @stillnote.daily"
+          "footer": "save for monday  ·  @stillnote.daily",
+          "festive_sparkles": true
         }
       ],
       "caption": "Coming back from a quiet break does not have to feel like jumping into cold water.\n\nSave this Sunday reset or send it to someone easing back into their routine tomorrow.",
@@ -151,7 +156,7 @@
       "pillar": "Sunday Golden Hour",
       "is_ai_generated": true,
       "raw_image": "raw/slot4_sunday_amber_table.jpg",
-      "motion_effect": "warm_glow",
+      "motion_effect": "sparkle",
       "text_anchor_y": 0.42,
       "scrim_strength": 0.34,
       "eyebrow": "GOLDEN HOUR",
@@ -165,7 +170,8 @@
       "rendered_files": {
         "video_mp4": "rendered/slot4_jan03_golden_table_reel.mp4",
         "preview_jpg": "rendered/slot4_jan03_golden_table_reel_preview.jpg"
-      }
+      },
+      "festive_sparkles": true
     },
     {
       "slot": 5,
@@ -175,8 +181,8 @@
       "visual_type": "solid_minimalist_card",
       "pillar": "Sunday Night Peace",
       "is_ai_generated": true,
-      "solid_bg": "#B9A995",
-      "solid_bg_bottom": "#AA9984",
+      "solid_bg": "#BCA688",
+      "solid_bg_bottom": "#A8906F",
       "text_anchor_y": 0.45,
       "scrim_strength": 0.0,
       "eyebrow": "SUNDAY NIGHT",
@@ -191,7 +197,9 @@
       "rendered_files": {
         "video_mp4": "rendered/slot5_jan03_night_card.mp4",
         "preview_jpg": "rendered/slot5_jan03_night_card_preview.jpg"
-      }
+      },
+      "festive_sparkles": true,
+      "motion_effect": "sparkle"
     }
   ]
 }

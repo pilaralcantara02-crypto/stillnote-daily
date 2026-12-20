@@ -17,7 +17,7 @@
       "pillar": "Quiet January Morning",
       "is_ai_generated": true,
       "raw_image": "raw/slot1_pastel_lake_dock.jpg",
-      "motion_effect": "snow",
+      "motion_effect": "sparkle",
       "text_anchor_y": 0.41,
       "scrim_strength": 0.4,
       "eyebrow": "JANUARY STILLNESS",
@@ -33,7 +33,8 @@
       "rendered_files": {
         "video_mp4": "rendered/slot1_jan02_lake_dock_reel.mp4",
         "preview_jpg": "rendered/slot1_jan02_lake_dock_reel_preview.jpg"
-      }
+      },
+      "festive_sparkles": true
     },
     {
       "slot": 2,
@@ -43,8 +44,8 @@
       "visual_type": "solid_minimalist_card",
       "pillar": "Relatable Quiet Truth (DM Sends)",
       "is_ai_generated": true,
-      "solid_bg": "#D0C2AF",
-      "solid_bg_bottom": "#C3B39E",
+      "solid_bg": "#CBB798",
+      "solid_bg_bottom": "#B79F7D",
       "text_anchor_y": 0.45,
       "scrim_strength": 0.0,
       "eyebrow": "CALM REMINDER",
@@ -60,7 +61,9 @@
       "rendered_files": {
         "video_mp4": "rendered/slot2_jan02_truth_card.mp4",
         "preview_jpg": "rendered/slot2_jan02_truth_card_preview.jpg"
-      }
+      },
+      "festive_sparkles": true,
+      "motion_effect": "sparkle"
     },
     {
       "slot": 3,
@@ -87,12 +90,13 @@
           "crop_bias": [
             0.5,
             0.72
-          ]
+          ],
+          "festive_sparkles": true
         },
         {
           "slide_num": 2,
-          "solid_bg": "#CFC1AE",
-          "solid_bg_bottom": "#C3B4A0",
+          "solid_bg": "#C8B495",
+          "solid_bg_bottom": "#B69F7E",
           "eyebrow": "01 / 04",
           "lines": [
             "drink your morning cup",
@@ -103,8 +107,8 @@
         },
         {
           "slide_num": 3,
-          "solid_bg": "#CBBCA8",
-          "solid_bg_bottom": "#BFAF9A",
+          "solid_bg": "#C8B495",
+          "solid_bg_bottom": "#B69F7E",
           "eyebrow": "02 / 04",
           "lines": [
             "step outside for five",
@@ -115,8 +119,8 @@
         },
         {
           "slide_num": 4,
-          "solid_bg": "#C6B7A3",
-          "solid_bg_bottom": "#BAAA95",
+          "solid_bg": "#C8B495",
+          "solid_bg_bottom": "#B69F7E",
           "eyebrow": "03 / 04",
           "lines": [
             "do one thing at a time",
@@ -127,14 +131,15 @@
         },
         {
           "slide_num": 5,
-          "solid_bg": "#C1B19C",
-          "solid_bg_bottom": "#B4A38D",
+          "solid_bg": "#C8B495",
+          "solid_bg_bottom": "#B69F7E",
           "eyebrow": "04 / 04",
           "lines": [
             "protect one quiet evening",
             "every week with no plans."
           ],
-          "footer": "save for january  ·  @stillnote.daily"
+          "footer": "save for january  ·  @stillnote.daily",
+          "festive_sparkles": true
         }
       ],
       "caption": "Calm does not happen by accident — it comes from tiny repeatable rituals that protect your nervous system.\n\nSave these four slow-living habits for a gentler January.",
@@ -157,8 +162,8 @@
       "visual_type": "solid_minimalist_card",
       "pillar": "Somatic Micro-Pause",
       "is_ai_generated": true,
-      "solid_bg": "#C4B4A0",
-      "solid_bg_bottom": "#B7A691",
+      "solid_bg": "#C4AE8F",
+      "solid_bg_bottom": "#B09876",
       "text_anchor_y": 0.45,
       "scrim_strength": 0.0,
       "eyebrow": "MICRO-PAUSE",
@@ -173,7 +178,9 @@
       "rendered_files": {
         "video_mp4": "rendered/slot4_jan02_pause_card.mp4",
         "preview_jpg": "rendered/slot4_jan02_pause_card_preview.jpg"
-      }
+      },
+      "festive_sparkles": true,
+      "motion_effect": "sparkle"
     },
     {
       "slot": 5,
@@ -184,7 +191,7 @@
       "pillar": "Evening Wind-Down",
       "is_ai_generated": true,
       "raw_image": "raw/slot5_cozy_lamp_night.jpg",
-      "motion_effect": "warm_glow",
+      "motion_effect": "sparkle",
       "text_anchor_y": 0.42,
       "scrim_strength": 0.28,
       "eyebrow": "NIGHT STILLNESS",
@@ -199,7 +206,8 @@
       "rendered_files": {
         "video_mp4": "rendered/slot5_jan02_lamp_night_reel.mp4",
         "preview_jpg": "rendered/slot5_jan02_lamp_night_reel_preview.jpg"
-      }
+      },
+      "festive_sparkles": true
     }
   ]
 }

@@ -17,7 +17,7 @@
       "pillar": "New Year's Eve Morning",
       "is_ai_generated": true,
       "raw_image": "raw/slot1_nye_pastel_morning.jpg",
-      "motion_effect": "snow",
+      "motion_effect": "sparkle",
       "text_anchor_y": 0.41,
       "scrim_strength": 0.4,
       "eyebrow": "DECEMBER 31",
@@ -31,7 +31,8 @@
       "rendered_files": {
         "video_mp4": "rendered/slot1_dec31_nye_morning_reel.mp4",
         "preview_jpg": "rendered/slot1_dec31_nye_morning_reel_preview.jpg"
-      }
+      },
+      "festive_sparkles": true
     },
     {
       "slot": 2,
@@ -41,8 +42,8 @@
       "visual_type": "solid_minimalist_card",
       "pillar": "Year-End Gratitude (DM Sends)",
       "is_ai_generated": true,
-      "solid_bg": "#D0C2AF",
-      "solid_bg_bottom": "#C3B39E",
+      "solid_bg": "#CBB798",
+      "solid_bg_bottom": "#B79F7D",
       "text_anchor_y": 0.45,
       "scrim_strength": 0.0,
       "eyebrow": "CLOSING 2026",
@@ -56,7 +57,9 @@
       "rendered_files": {
         "video_mp4": "rendered/slot2_dec31_gratitude_card.mp4",
         "preview_jpg": "rendered/slot2_dec31_gratitude_card_preview.jpg"
-      }
+      },
+      "festive_sparkles": true,
+      "motion_effect": "sparkle"
     },
     {
       "slot": 3,
@@ -83,12 +86,13 @@
           "crop_bias": [
             0.5,
             0.72
-          ]
+          ],
+          "festive_sparkles": true
         },
         {
           "slide_num": 2,
-          "solid_bg": "#CFC1AE",
-          "solid_bg_bottom": "#C3B4A0",
+          "solid_bg": "#C8B495",
+          "solid_bg_bottom": "#B69F7E",
           "eyebrow": "01 / 04",
           "lines": [
             "stop replaying what",
@@ -100,8 +104,8 @@
         },
         {
           "slide_num": 3,
-          "solid_bg": "#CBBCA8",
-          "solid_bg_bottom": "#BFAF9A",
+          "solid_bg": "#C8B495",
+          "solid_bg_bottom": "#B69F7E",
           "eyebrow": "02 / 04",
           "lines": [
             "send one quiet thank-you",
@@ -112,8 +116,8 @@
         },
         {
           "slide_num": 4,
-          "solid_bg": "#C6B7A3",
-          "solid_bg_bottom": "#BAAA95",
+          "solid_bg": "#C8B495",
+          "solid_bg_bottom": "#B69F7E",
           "eyebrow": "03 / 04",
           "lines": [
             "choose three words for",
@@ -124,14 +128,15 @@
         },
         {
           "slide_num": 5,
-          "solid_bg": "#C1B19C",
-          "solid_bg_bottom": "#B4A38D",
+          "solid_bg": "#C8B495",
+          "solid_bg_bottom": "#B69F7E",
           "eyebrow": "04 / 04",
           "lines": [
             "enter midnight rested,",
             "not chasing perfection."
           ],
-          "footer": "save for tonight  ·  @stillnote.daily"
+          "footer": "save for tonight  ·  @stillnote.daily",
+          "festive_sparkles": true
         }
       ],
       "caption": "You do not need a loud party or a 20-item resolution list to close a year well.\n\nSave these four calm reminders for a peaceful New Year's Eve.",
@@ -154,8 +159,8 @@
       "visual_type": "solid_minimalist_card",
       "pillar": "Quiet Permission",
       "is_ai_generated": true,
-      "solid_bg": "#C4B4A0",
-      "solid_bg_bottom": "#B7A691",
+      "solid_bg": "#C4AE8F",
+      "solid_bg_bottom": "#B09876",
       "text_anchor_y": 0.45,
       "scrim_strength": 0.0,
       "eyebrow": "NEW YEAR'S EVE",
@@ -169,7 +174,9 @@
       "rendered_files": {
         "video_mp4": "rendered/slot4_dec31_release_card.mp4",
         "preview_jpg": "rendered/slot4_dec31_release_card_preview.jpg"
-      }
+      },
+      "festive_sparkles": true,
+      "motion_effect": "sparkle"
     },
     {
       "slot": 5,
@@ -180,7 +187,7 @@
       "pillar": "New Year's Eve Stillness",
       "is_ai_generated": true,
       "raw_image": "raw/slot5_nye_candle_snow.jpg",
-      "motion_effect": "warm_glow",
+      "motion_effect": "sparkle",
       "text_anchor_y": 0.42,
       "scrim_strength": 0.28,
       "eyebrow": "BEFORE MIDNIGHT",
@@ -196,7 +203,8 @@
       "rendered_files": {
         "video_mp4": "rendered/slot5_dec31_midnight_candles_reel.mp4",
         "preview_jpg": "rendered/slot5_dec31_midnight_candles_reel_preview.jpg"
-      }
+      },
+      "festive_sparkles": true
     }
   ]
 }

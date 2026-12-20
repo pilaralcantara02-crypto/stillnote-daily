@@ -16,8 +16,8 @@
       "visual_type": "solid_minimalist_card",
       "pillar": "New Year Greeting (DM & Story Shares)",
       "is_ai_generated": true,
-      "solid_bg": "#D1C3B0",
-      "solid_bg_bottom": "#C4B5A0",
+      "solid_bg": "#CBB798",
+      "solid_bg_bottom": "#B79F7D",
       "text_anchor_y": 0.45,
       "scrim_strength": 0.0,
       "eyebrow": "HAPPY NEW YEAR · 2027",
@@ -32,7 +32,9 @@
       "rendered_files": {
         "video_mp4": "rendered/slot1_jan01_newyear_card.mp4",
         "preview_jpg": "rendered/slot1_jan01_newyear_card_preview.jpg"
-      }
+      },
+      "festive_sparkles": true,
+      "motion_effect": "sparkle"
     },
     {
       "slot": 2,
@@ -43,7 +45,7 @@
       "pillar": "First Morning of 2027",
       "is_ai_generated": true,
       "raw_image": "raw/slot2_newyear_sunrise_pastel.jpg",
-      "motion_effect": "snow",
+      "motion_effect": "sparkle",
       "text_anchor_y": 0.41,
       "scrim_strength": 0.4,
       "eyebrow": "JANUARY 1",
@@ -72,15 +74,16 @@
       "slides": [
         {
           "slide_num": 1,
-          "solid_bg": "#CFC1AE",
-          "solid_bg_bottom": "#C3B4A0",
+          "solid_bg": "#C8B495",
+          "solid_bg_bottom": "#B69F7E",
           "eyebrow": "GENTLE NEW YEAR",
           "lines": [
             "4 calm intentions",
             "for 2027 instead of",
             "strict resolutions"
           ],
-          "footer": "swipe slowly  →"
+          "footer": "swipe slowly  →",
+          "festive_sparkles": true
         },
         {
           "slide_num": 2,
@@ -119,14 +122,15 @@
         },
         {
           "slide_num": 5,
-          "solid_bg": "#BEB09A",
-          "solid_bg_bottom": "#B1A18B",
+          "solid_bg": "#C8B495",
+          "solid_bg_bottom": "#B69F7E",
           "eyebrow": "04 / 04",
           "lines": [
             "let peace be the standard,",
             "not the afterthought."
           ],
-          "footer": "save for 2027  ·  @stillnote.daily"
+          "footer": "save for 2027  ·  @stillnote.daily",
+          "festive_sparkles": true
         }
       ],
       "caption": "Strict resolutions break the moment life gets human. Gentle intentions stay with you all year.\n\nSave this calm New Year guide to come back to whenever January starts feeling noisy.",
@@ -150,7 +154,7 @@
       "pillar": "Blank Page Stillness",
       "is_ai_generated": true,
       "raw_image": "raw/slot4_fresh_blank_journal.jpg",
-      "motion_effect": "warm_glow",
+      "motion_effect": "sparkle",
       "text_anchor_y": 0.42,
       "scrim_strength": 0.34,
       "eyebrow": "NEW CHAPTER",
@@ -176,8 +180,8 @@
       "visual_type": "solid_minimalist_card",
       "pillar": "First Night of 2027",
       "is_ai_generated": true,
-      "solid_bg": "#B9A995",
-      "solid_bg_bottom": "#AA9984",
+      "solid_bg": "#BCA688",
+      "solid_bg_bottom": "#A8906F",
       "text_anchor_y": 0.45,
       "scrim_strength": 0.0,
       "eyebrow": "FIRST NIGHT OF 2027",
@@ -191,7 +195,9 @@
       "rendered_files": {
         "video_mp4": "rendered/slot5_jan01_night_card.mp4",
         "preview_jpg": "rendered/slot5_jan01_night_card_preview.jpg"
-      }
+      },
+      "festive_sparkles": true,
+      "motion_effect": "sparkle"
     }
   ]
 }

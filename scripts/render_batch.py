@@ -215,13 +215,63 @@ def resolve_ambient_audio(slot: int, item: dict) -> Path | None:
     return candidate if candidate.exists() else None
 
 
+def apply_festive_sparkles(base: Image.Image, seed: int = 2027) -> Image.Image:
+    """Add delicate, quiet-luxury champagne-gold bokeh & tiny 4-point star glints framing a festive card."""
+    import random
+    rng = random.Random(seed)
+    w, h = base.size
+    # Use transparent champagne-gold (not black!) so Gaussian blur has pure luminous edges
+    glow_layer = Image.new("RGBA", (w, h), (255, 241, 205, 0))
+    sharp_layer = Image.new("RGBA", (w, h), (255, 247, 224, 0))
+    g_draw = ImageDraw.Draw(glow_layer)
+    s_draw = ImageDraw.Draw(sharp_layer)
+
+    # Soft champagne-gold bokeh orbs concentrated gently around top & bottom framing bands
+    for _ in range(42):
+        x = rng.randint(40, w - 40)
+        if rng.random() < 0.80:
+            y = rng.randint(int(h * 0.08), int(h * 0.33)) if rng.random() < 0.5 else rng.randint(int(h * 0.65), int(h * 0.89))
+        else:
+            y = rng.randint(int(h * 0.14), int(h * 0.85))
+        r = rng.choice([7, 11, 15, 20, 26])
+        alpha = rng.randint(40, 105)
+        g_draw.ellipse((x - r, y - r, x + r, y + r), fill=(255, 244, 210, alpha))
+
+    # Crisp tiny 4-point champagne-gold star glints in upper & lower framing areas
+    star_spots = [
+        (0.18, 0.21, 18), (0.82, 0.24, 22), (0.31, 0.16, 12), (0.71, 0.18, 13),
+        (0.22, 0.74, 20), (0.78, 0.72, 18), (0.62, 0.79, 13), (0.37, 0.80, 12),
+        (0.14, 0.44, 11), (0.86, 0.52, 12),
+    ]
+    for rx, ry, arm in star_spots:
+        cx, cy = int(w * rx), int(h * ry)
+        col = (255, 250, 232, 230)
+        g_draw.ellipse((cx - arm, cy - arm, cx + arm, cy + arm), fill=(255, 242, 202, 95))
+        pts = [
+            (cx, cy - arm),
+            (cx + max(2, arm // 5), cy - max(2, arm // 5)),
+            (cx + arm, cy),
+            (cx + max(2, arm // 5), cy + max(2, arm // 5)),
+            (cx, cy + arm),
+            (cx - max(2, arm // 5), cy + max(2, arm // 5)),
+            (cx - arm, cy),
+            (cx - max(2, arm // 5), cy - max(2, arm // 5)),
+        ]
+        s_draw.polygon(pts, fill=col)
+
+    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(radius=10))
+    out = base.convert("RGBA")
+    out.alpha_composite(glow_layer)
+    out.alpha_composite(sharp_layer)
+    return out
+
+
 def make_snow_tile(out_path: Path, width: int = 1080, height: int = 1920, seed: int = 42) -> Path:
     """Create a seamless double-height RGBA bokeh snowflake strip for gentle vertical drifting."""
     import random
     rng = random.Random(seed)
-    tile = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    tile = Image.new("RGBA", (width, height), (255, 254, 250, 0))
     draw = ImageDraw.Draw(tile)
-    # 75 delicate, varied-depth snowflakes
     for _ in range(75):
         x = rng.randint(10, width - 10)
         y = rng.randint(10, height - 10)
@@ -229,7 +279,27 @@ def make_snow_tile(out_path: Path, width: int = 1080, height: int = 1920, seed: 
         alpha = rng.randint(75, 165)
         draw.ellipse((x - r, y - r, x + r, y + r), fill=(255, 254, 250, alpha))
     tile = tile.filter(ImageFilter.GaussianBlur(radius=1.6))
-    strip = Image.new("RGBA", (width, height * 2), (0, 0, 0, 0))
+    strip = Image.new("RGBA", (width, height * 2), (255, 254, 250, 0))
+    strip.paste(tile, (0, 0))
+    strip.paste(tile, (0, height))
+    strip.save(out_path)
+    return out_path
+
+
+def make_sparkle_tile(out_path: Path, width: int = 1080, height: int = 1920, seed: int = 2027) -> Path:
+    """Create a seamless double-height RGBA champagne-gold shimmer strip for gentle upward drift."""
+    import random
+    rng = random.Random(seed)
+    tile = Image.new("RGBA", (width, height), (255, 242, 204, 0))
+    draw = ImageDraw.Draw(tile)
+    for _ in range(65):
+        x = rng.randint(15, width - 15)
+        y = rng.randint(15, height - 15)
+        r = rng.choice([2, 3, 4, 6, 8])
+        alpha = rng.randint(85, 185)
+        draw.ellipse((x - r, y - r, x + r, y + r), fill=(255, 242, 204, alpha))
+    tile = tile.filter(ImageFilter.GaussianBlur(radius=2.2))
+    strip = Image.new("RGBA", (width, height * 2), (255, 242, 204, 0))
     strip.paste(tile, (0, 0))
     strip.paste(tile, (0, height))
     strip.save(out_path)
@@ -249,7 +319,7 @@ def render_reel_mp4(
     Convert a 9:16 image + transparent typography overlay into an Instagram-ready Reel .mp4:
     - 1080x1920, 30 fps, H.264 High Profile, yuv420p, +faststart
     - Gentle smooth zoom-in (1.00 -> 1.045) on the background
-    - Optional subtle atmospheric micro-motion ('snow' or 'warm_glow')
+    - Optional subtle atmospheric micro-motion ('snow', 'sparkle', or 'warm_glow')
     - Crisp typography overlay visible from frame 0.0s
     - Warm soft ambient AAC stereo track (or clean silent AAC fallback if none found)
     """
@@ -266,7 +336,6 @@ def render_reel_mp4(
     else:
         cmd += ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"]
 
-    snow_path = None
     if motion_effect == "snow":
         snow_path = bg_path.parent / "_snow_strip.png"
         if not snow_path.exists():
@@ -281,6 +350,22 @@ def render_reel_mp4(
             f"[bg][sn]overlay=x='0':y='-1920+mod(t*72,1920)':shortest=1[bgsn];"
             f"[1:v]format=rgba[txt];"
             f"[bgsn][txt]overlay=0:0:shortest=1,format=yuv420p[v]"
+        )
+    elif motion_effect == "sparkle":
+        sp_path = bg_path.parent / "_sparkle_strip.png"
+        if not sp_path.exists():
+            make_sparkle_tile(sp_path)
+        cmd += ["-loop", "1", "-i", str(sp_path)]
+        filter_complex = (
+            f"[0:v]scale=2160:3840:flags=lanczos,"
+            f"zoompan=z='min(1.0+on*{zoom_step:.6f},1.045)':"
+            f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+            f"d={total_frames}:s=1080x1920:fps={fps},"
+            f"eq=brightness='0.012*sin(2*PI*t/2.8)':eval=frame,format=rgba[bg];"
+            f"[3:v]format=rgba[sp];"
+            f"[bg][sp]overlay=x='0':y='-mod(t*58,1920)':shortest=1[bgsp];"
+            f"[1:v]format=rgba[txt];"
+            f"[bgsp][txt]overlay=0:0:shortest=1,format=yuv420p[v]"
         )
     elif motion_effect == "warm_glow":
         filter_complex = (
@@ -404,7 +489,10 @@ def render_batch(batch_dir: Path):
             anchor_y = max(0.41, min(raw_anchor, 0.50))
             base_scrim = float(item.get("scrim_strength", 0.28 if not item.get("solid_bg") else 0.0))
             scrim_strength = max(base_scrim, 0.28) if not item.get("solid_bg") else 0.0
-            bg_scrim = apply_soft_scrim(bg, anchor_y, scrim_strength).convert("RGB")
+            bg_rgba = apply_soft_scrim(bg, anchor_y, scrim_strength)
+            if item.get("festive_sparkles"):
+                bg_rgba = apply_festive_sparkles(bg_rgba, seed=2027 + slot)
+            bg_scrim = bg_rgba.convert("RGB")
 
             bg_layer_path = tmp_dir / f"{item_id}_bg.png"
             overlay_path = tmp_dir / f"{item_id}_overlay.png"
@@ -468,6 +556,8 @@ def render_batch(batch_dir: Path):
                 raw_anchor = float(slide.get("text_anchor_y", 0.46 if is_solid else 0.42))
                 anchor_y = max(0.36, min(raw_anchor, 0.50))
                 bg_scrim = apply_soft_scrim(bg, anchor_y, scrim_strength)
+                if slide.get("festive_sparkles"):
+                    bg_scrim = apply_festive_sparkles(bg_scrim, seed=2050 + snum)
                 overlay = build_text_overlay(
                     width=w,
                     height=h,
