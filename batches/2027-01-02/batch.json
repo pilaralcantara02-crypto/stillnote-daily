@@ -1,0 +1,205 @@
+{
+  "batch_id": "2027-01-02",
+  "account": "@stillnote.daily",
+  "timezone": "America/Moncton",
+  "status": "draft",
+  "approved": false,
+  "approved_at": null,
+  "theme": "Slow First Weekend of 2027",
+  "grid_sequence": "Imagen (08:00) -> Fondo liso (11:30) -> Imagen Carrusel (14:30) -> Fondo liso (17:30) -> Imagen (21:00)",
+  "items": [
+    {
+      "slot": 1,
+      "id": "slot1_jan02_lake_dock_reel",
+      "scheduled_local": "2027-01-02T08:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Quiet January Morning",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot1_pastel_lake_dock.jpg",
+      "motion_effect": "snow",
+      "text_anchor_y": 0.41,
+      "scrim_strength": 0.4,
+      "eyebrow": "JANUARY STILLNESS",
+      "lines": [
+        "winter is nature's",
+        "quiet reminder that",
+        "",
+        "slow seasons are",
+        "part of growing."
+      ],
+      "caption": "Even nature does not bloom in January — it rests, restores, and gathers quiet strength.\n\nGive yourself that same grace this winter morning.",
+      "audio_track": "morning_warmth.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot1_jan02_lake_dock_reel.mp4",
+        "preview_jpg": "rendered/slot1_jan02_lake_dock_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 2,
+      "id": "slot2_jan02_truth_card",
+      "scheduled_local": "2027-01-02T11:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Relatable Quiet Truth (DM Sends)",
+      "is_ai_generated": true,
+      "solid_bg": "#D0C2AF",
+      "solid_bg_bottom": "#C3B39E",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "CALM REMINDER",
+      "lines": [
+        "a slower life is not",
+        "a smaller life.",
+        "",
+        "it is one you actually",
+        "get to feel."
+      ],
+      "caption": "When you stop sprinting from task to task, ordinary Saturdays start feeling vivid again.\n\nSend this to someone building a slower, calmer 2027.",
+      "audio_track": "midday_pause.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot2_jan02_truth_card.mp4",
+        "preview_jpg": "rendered/slot2_jan02_truth_card_preview.jpg"
+      }
+    },
+    {
+      "slot": 3,
+      "id": "slot3_jan02_january_habits_carousel",
+      "scheduled_local": "2027-01-02T14:30:00-04:00",
+      "format": "carousel_4x5",
+      "visual_type": "carousel_image_cover",
+      "pillar": "Gentle January Rhythms (Saves)",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot3_morning_linen_cover.jpg",
+      "scrim_strength": 0.28,
+      "slides": [
+        {
+          "slide_num": 1,
+          "raw_image": "raw/slot3_morning_linen_cover.jpg",
+          "text_anchor_y": 0.38,
+          "scrim_strength": 0.28,
+          "eyebrow": "SLOW JANUARY",
+          "lines": [
+            "4 small rituals that",
+            "keep january calm"
+          ],
+          "footer": "swipe slowly  →",
+          "crop_bias": [
+            0.5,
+            0.72
+          ]
+        },
+        {
+          "slide_num": 2,
+          "solid_bg": "#CFC1AE",
+          "solid_bg_bottom": "#C3B4A0",
+          "eyebrow": "01 / 04",
+          "lines": [
+            "drink your morning cup",
+            "sitting down instead of",
+            "standing by a screen."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 3,
+          "solid_bg": "#CBBCA8",
+          "solid_bg_bottom": "#BFAF9A",
+          "eyebrow": "02 / 04",
+          "lines": [
+            "step outside for five",
+            "minutes of cold air",
+            "whenever your mind races."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 4,
+          "solid_bg": "#C6B7A3",
+          "solid_bg_bottom": "#BAAA95",
+          "eyebrow": "03 / 04",
+          "lines": [
+            "do one thing at a time",
+            "and let the other tabs",
+            "stay closed."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 5,
+          "solid_bg": "#C1B19C",
+          "solid_bg_bottom": "#B4A38D",
+          "eyebrow": "04 / 04",
+          "lines": [
+            "protect one quiet evening",
+            "every week with no plans."
+          ],
+          "footer": "save for january  ·  @stillnote.daily"
+        }
+      ],
+      "caption": "Calm does not happen by accident — it comes from tiny repeatable rituals that protect your nervous system.\n\nSave these four slow-living habits for a gentler January.",
+      "rendered_files": {
+        "slides": [
+          "rendered/slot3_jan02_january_habits_carousel/slide_01.jpg",
+          "rendered/slot3_jan02_january_habits_carousel/slide_02.jpg",
+          "rendered/slot3_jan02_january_habits_carousel/slide_03.jpg",
+          "rendered/slot3_jan02_january_habits_carousel/slide_04.jpg",
+          "rendered/slot3_jan02_january_habits_carousel/slide_05.jpg"
+        ],
+        "cover_jpg": "rendered/slot3_jan02_january_habits_carousel/slide_01.jpg"
+      }
+    },
+    {
+      "slot": 4,
+      "id": "slot4_jan02_pause_card",
+      "scheduled_local": "2027-01-02T17:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Somatic Micro-Pause",
+      "is_ai_generated": true,
+      "solid_bg": "#C4B4A0",
+      "solid_bg_bottom": "#B7A691",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "MICRO-PAUSE",
+      "lines": [
+        "if your shoulders are",
+        "near your ears right now,",
+        "",
+        "let them drop."
+      ],
+      "caption": "Tiny physical check-in for your Saturday afternoon.\n\nUnclench your jaw, loosen your hands, and take one longer exhale than inhale.",
+      "audio_track": "golden_hour.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot4_jan02_pause_card.mp4",
+        "preview_jpg": "rendered/slot4_jan02_pause_card_preview.jpg"
+      }
+    },
+    {
+      "slot": 5,
+      "id": "slot5_jan02_lamp_night_reel",
+      "scheduled_local": "2027-01-02T21:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Evening Wind-Down",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot5_cozy_lamp_night.jpg",
+      "motion_effect": "warm_glow",
+      "text_anchor_y": 0.42,
+      "scrim_strength": 0.28,
+      "eyebrow": "NIGHT STILLNESS",
+      "lines": [
+        "let the room grow soft.",
+        "",
+        "rest is how tomorrow",
+        "begins well."
+      ],
+      "caption": "Soft lamp light, a folded blanket, and a quiet close to the first Saturday of 2027.",
+      "audio_track": "evening_stillness.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot5_jan02_lamp_night_reel.mp4",
+        "preview_jpg": "rendered/slot5_jan02_lamp_night_reel_preview.jpg"
+      }
+    }
+  ]
+}

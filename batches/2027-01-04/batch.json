@@ -1,0 +1,203 @@
+{
+  "batch_id": "2027-01-04",
+  "account": "@stillnote.daily",
+  "timezone": "America/Moncton",
+  "status": "draft",
+  "approved": false,
+  "approved_at": null,
+  "theme": "First Monday of 2027 — Gentle Return",
+  "grid_sequence": "Imagen (08:00) -> Fondo liso (11:30) -> Imagen Carrusel (14:30) -> Fondo liso (17:30) -> Imagen (21:00)",
+  "items": [
+    {
+      "slot": 1,
+      "id": "slot1_jan04_monday_pastel_reel",
+      "scheduled_local": "2027-01-04T08:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "First Monday Morning",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot1_monday_pastel_snow.jpg",
+      "motion_effect": "snow",
+      "text_anchor_y": 0.41,
+      "scrim_strength": 0.4,
+      "eyebrow": "FIRST MONDAY OF 2027",
+      "lines": [
+        "begin this week",
+        "softly.",
+        "",
+        "steady energy always",
+        "outlasts urgency."
+      ],
+      "caption": "The first Monday of a new year can feel noisy before you even open your laptop.\n\nTake one slow winter breath and move at a human pace today. Calm focus gets far more done than panic ever will.",
+      "audio_track": "morning_warmth.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot1_jan04_monday_pastel_reel.mp4",
+        "preview_jpg": "rendered/slot1_jan04_monday_pastel_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 2,
+      "id": "slot2_jan04_pace_card",
+      "scheduled_local": "2027-01-04T11:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Midday Nervous System Check",
+      "is_ai_generated": true,
+      "solid_bg": "#D0C2AF",
+      "solid_bg_bottom": "#C3B39E",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "MIDDAY CHECK-IN",
+      "lines": [
+        "you do not have to",
+        "catch up on the whole",
+        "year in one monday."
+      ],
+      "caption": "Read that again before you open a tenth browser tab.\n\nOne clear task at a time is more than enough today. Send this calm reminder to someone tackling their first Monday back.",
+      "audio_track": "midday_pause.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot2_jan04_pace_card.mp4",
+        "preview_jpg": "rendered/slot2_jan04_pace_card_preview.jpg"
+      }
+    },
+    {
+      "slot": 3,
+      "id": "slot3_jan04_monday_calm_carousel",
+      "scheduled_local": "2027-01-04T14:30:00-04:00",
+      "format": "carousel_4x5",
+      "visual_type": "carousel_image_cover",
+      "pillar": "Calm Workweek Anchors (Saves)",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot3_monday_desk_cover.jpg",
+      "scrim_strength": 0.28,
+      "slides": [
+        {
+          "slide_num": 1,
+          "raw_image": "raw/slot3_monday_desk_cover.jpg",
+          "text_anchor_y": 0.38,
+          "scrim_strength": 0.28,
+          "eyebrow": "CALM ROUTINE",
+          "lines": [
+            "4 quiet anchors for",
+            "your first week back"
+          ],
+          "footer": "swipe slowly  →",
+          "crop_bias": [
+            0.5,
+            0.72
+          ]
+        },
+        {
+          "slide_num": 2,
+          "solid_bg": "#CFC1AE",
+          "solid_bg_bottom": "#C3B4A0",
+          "eyebrow": "01 / 04",
+          "lines": [
+            "start with one small",
+            "clear win before",
+            "checking everyone else's."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 3,
+          "solid_bg": "#CBBCA8",
+          "solid_bg_bottom": "#BFAF9A",
+          "eyebrow": "02 / 04",
+          "lines": [
+            "take a real lunch break",
+            "away from the screen",
+            "that needs your eyes."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 4,
+          "solid_bg": "#C6B7A3",
+          "solid_bg_bottom": "#BAAA95",
+          "eyebrow": "03 / 04",
+          "lines": [
+            "leave white space on",
+            "your calendar on purpose."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 5,
+          "solid_bg": "#C1B19C",
+          "solid_bg_bottom": "#B4A38D",
+          "eyebrow": "04 / 04",
+          "lines": [
+            "close your workday",
+            "when the day is done."
+          ],
+          "footer": "save for this week  ·  @stillnote.daily"
+        }
+      ],
+      "caption": "Routine feels good when it supports your nervous system instead of draining it.\n\nSave these four calm anchors for a steady first week of 2027.",
+      "rendered_files": {
+        "slides": [
+          "rendered/slot3_jan04_monday_calm_carousel/slide_01.jpg",
+          "rendered/slot3_jan04_monday_calm_carousel/slide_02.jpg",
+          "rendered/slot3_jan04_monday_calm_carousel/slide_03.jpg",
+          "rendered/slot3_jan04_monday_calm_carousel/slide_04.jpg",
+          "rendered/slot3_jan04_monday_calm_carousel/slide_05.jpg"
+        ],
+        "cover_jpg": "rendered/slot3_jan04_monday_calm_carousel/slide_01.jpg"
+      }
+    },
+    {
+      "slot": 4,
+      "id": "slot4_jan04_decompression_card",
+      "scheduled_local": "2027-01-04T17:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "End of Workday Transition",
+      "is_ai_generated": true,
+      "solid_bg": "#C4B4A0",
+      "solid_bg_bottom": "#B7A691",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "EVENING TRANSITION",
+      "lines": [
+        "you made it through",
+        "the first monday back.",
+        "",
+        "close the tabs and",
+        "come home to yourself."
+      ],
+      "caption": "Day one of the new routine is done. Let your evening stay warm, simple, and unhurried.",
+      "audio_track": "golden_hour.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot4_jan04_decompression_card.mp4",
+        "preview_jpg": "rendered/slot4_jan04_decompression_card_preview.jpg"
+      }
+    },
+    {
+      "slot": 5,
+      "id": "slot5_jan04_candle_night_reel",
+      "scheduled_local": "2027-01-04T21:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Night Stillness",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot5_monday_candle_window.jpg",
+      "motion_effect": "warm_glow",
+      "text_anchor_y": 0.42,
+      "scrim_strength": 0.28,
+      "eyebrow": "EVENING STILLNESS",
+      "lines": [
+        "soft light.",
+        "quiet room.",
+        "",
+        "you did enough today."
+      ],
+      "caption": "Snowy pines outside, warm candle inside, and a calm close to the first Monday of 2027. Sleep well.",
+      "audio_track": "evening_stillness.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot5_jan04_candle_night_reel.mp4",
+        "preview_jpg": "rendered/slot5_jan04_candle_night_reel_preview.jpg"
+      }
+    }
+  ]
+}

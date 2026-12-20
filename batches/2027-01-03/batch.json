@@ -1,0 +1,197 @@
+{
+  "batch_id": "2027-01-03",
+  "account": "@stillnote.daily",
+  "timezone": "America/Moncton",
+  "status": "draft",
+  "approved": false,
+  "approved_at": null,
+  "theme": "Sunday Reset Before Routine Returns",
+  "grid_sequence": "Fondo liso (08:00) -> Imagen (11:30) -> Fondo liso Carrusel (14:30) -> Imagen (17:30) -> Fondo liso (21:00)",
+  "items": [
+    {
+      "slot": 1,
+      "id": "slot1_jan03_sunday_card",
+      "scheduled_local": "2027-01-03T08:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Sunday Ease",
+      "is_ai_generated": true,
+      "solid_bg": "#D1C3B0",
+      "solid_bg_bottom": "#C4B5A0",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "SUNDAY MORNING",
+      "lines": [
+        "do not spend sunday",
+        "worrying about monday.",
+        "",
+        "today still belongs to you."
+      ],
+      "caption": "Sunday scaries love to steal the quiet hours you still have left.\n\nStay in this morning for a little longer — Monday can wait until Monday arrives.\n\nSend this to someone already thinking about tomorrow's inbox.",
+      "audio_track": "morning_warmth.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot1_jan03_sunday_card.mp4",
+        "preview_jpg": "rendered/slot1_jan03_sunday_card_preview.jpg"
+      }
+    },
+    {
+      "slot": 2,
+      "id": "slot2_jan03_forest_bridge_reel",
+      "scheduled_local": "2027-01-03T11:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Quiet Winter Exterior",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot2_pastel_forest_bridge.jpg",
+      "motion_effect": "snow",
+      "text_anchor_y": 0.41,
+      "scrim_strength": 0.4,
+      "eyebrow": "MIDDAY CALM",
+      "lines": [
+        "you can return to",
+        "regular life without",
+        "returning to old stress."
+      ],
+      "caption": "The holidays end, calendars fill up again, and yet you still get to choose your pace.\n\nBring the stillness of this snowy winter week right back into your everyday routine.",
+      "audio_track": "midday_pause.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot2_jan03_forest_bridge_reel.mp4",
+        "preview_jpg": "rendered/slot2_jan03_forest_bridge_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 3,
+      "id": "slot3_jan03_return_calm_carousel",
+      "scheduled_local": "2027-01-03T14:30:00-04:00",
+      "format": "carousel_4x5",
+      "visual_type": "carousel_solid_cover",
+      "pillar": "Returning from Rest (Saves & Sends)",
+      "is_ai_generated": true,
+      "slides": [
+        {
+          "slide_num": 1,
+          "solid_bg": "#CFC1AE",
+          "solid_bg_bottom": "#C3B4A0",
+          "eyebrow": "SUNDAY RESET",
+          "lines": [
+            "how to return from",
+            "rest without losing",
+            "your calm"
+          ],
+          "footer": "swipe slowly  →"
+        },
+        {
+          "slide_num": 2,
+          "solid_bg": "#CBBCA8",
+          "solid_bg_bottom": "#BFAF9A",
+          "eyebrow": "01 / 04",
+          "lines": [
+            "pick three priorities",
+            "for monday, not",
+            "twenty-five."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 3,
+          "solid_bg": "#C7B8A3",
+          "solid_bg_bottom": "#BBAA95",
+          "eyebrow": "02 / 04",
+          "lines": [
+            "keep one slow habit",
+            "from your days off",
+            "inside your workweek."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 4,
+          "solid_bg": "#C3B49F",
+          "solid_bg_bottom": "#B7A690",
+          "eyebrow": "03 / 04",
+          "lines": [
+            "answer messages in",
+            "calm batches instead of",
+            "staying on alert all day."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 5,
+          "solid_bg": "#BEB09A",
+          "solid_bg_bottom": "#B1A18B",
+          "eyebrow": "04 / 04",
+          "lines": [
+            "ease back in.",
+            "",
+            "nobody needs you at",
+            "100% by 9 a.m."
+          ],
+          "footer": "save for monday  ·  @stillnote.daily"
+        }
+      ],
+      "caption": "Coming back from a quiet break does not have to feel like jumping into cold water.\n\nSave this Sunday reset or send it to someone easing back into their routine tomorrow.",
+      "rendered_files": {
+        "slides": [
+          "rendered/slot3_jan03_return_calm_carousel/slide_01.jpg",
+          "rendered/slot3_jan03_return_calm_carousel/slide_02.jpg",
+          "rendered/slot3_jan03_return_calm_carousel/slide_03.jpg",
+          "rendered/slot3_jan03_return_calm_carousel/slide_04.jpg",
+          "rendered/slot3_jan03_return_calm_carousel/slide_05.jpg"
+        ],
+        "cover_jpg": "rendered/slot3_jan03_return_calm_carousel/slide_01.jpg"
+      }
+    },
+    {
+      "slot": 4,
+      "id": "slot4_jan03_golden_table_reel",
+      "scheduled_local": "2027-01-03T17:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Sunday Golden Hour",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot4_sunday_amber_table.jpg",
+      "motion_effect": "warm_glow",
+      "text_anchor_y": 0.42,
+      "scrim_strength": 0.34,
+      "eyebrow": "GOLDEN HOUR",
+      "lines": [
+        "clarity comes faster",
+        "in a quiet room than",
+        "in a hurried mind."
+      ],
+      "caption": "Soft afternoon light, warm tea, and one calm page to set the tone for the week ahead.",
+      "audio_track": "golden_hour.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot4_jan03_golden_table_reel.mp4",
+        "preview_jpg": "rendered/slot4_jan03_golden_table_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 5,
+      "id": "slot5_jan03_night_card",
+      "scheduled_local": "2027-01-03T21:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "Sunday Night Peace",
+      "is_ai_generated": true,
+      "solid_bg": "#B9A995",
+      "solid_bg_bottom": "#AA9984",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "SUNDAY NIGHT",
+      "lines": [
+        "tomorrow will meet you",
+        "one hour at a time.",
+        "",
+        "sleep in peace tonight."
+      ],
+      "caption": "Let the week wait until morning. Rest deeply tonight.",
+      "audio_track": "evening_stillness.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot5_jan03_night_card.mp4",
+        "preview_jpg": "rendered/slot5_jan03_night_card_preview.jpg"
+      }
+    }
+  ]
+}

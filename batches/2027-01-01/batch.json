@@ -1,0 +1,197 @@
+{
+  "batch_id": "2027-01-01",
+  "account": "@stillnote.daily",
+  "timezone": "America/Moncton",
+  "status": "draft",
+  "approved": false,
+  "approved_at": null,
+  "theme": "New Year's Day 2027 — A Gentle Beginning",
+  "grid_sequence": "Fondo liso (08:00) -> Imagen (11:30) -> Fondo liso Carrusel (14:30) -> Imagen (17:30) -> Fondo liso (21:00)",
+  "items": [
+    {
+      "slot": 1,
+      "id": "slot1_jan01_newyear_card",
+      "scheduled_local": "2027-01-01T08:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "New Year Greeting (DM & Story Shares)",
+      "is_ai_generated": true,
+      "solid_bg": "#D1C3B0",
+      "solid_bg_bottom": "#C4B5A0",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "HAPPY NEW YEAR · 2027",
+      "lines": [
+        "happy new year.",
+        "",
+        "may 2027 feel gentler",
+        "than you expect."
+      ],
+      "caption": "No pressure to reinvent your whole life before noon on January 1st.\n\nStart 2027 with one slow exhale, a warm cup, and permission to build a calmer year one ordinary day at a time.\n\nSend this gentle New Year wish to someone starting 2027 beside you.",
+      "audio_track": "morning_warmth.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot1_jan01_newyear_card.mp4",
+        "preview_jpg": "rendered/slot1_jan01_newyear_card_preview.jpg"
+      }
+    },
+    {
+      "slot": 2,
+      "id": "slot2_jan01_sunrise_pastel_reel",
+      "scheduled_local": "2027-01-01T11:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "First Morning of 2027",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot2_newyear_sunrise_pastel.jpg",
+      "motion_effect": "snow",
+      "text_anchor_y": 0.41,
+      "scrim_strength": 0.4,
+      "eyebrow": "JANUARY 1",
+      "lines": [
+        "a fresh year does not",
+        "ask you to run.",
+        "",
+        "it invites you to",
+        "walk with intention."
+      ],
+      "caption": "First sunrise of 2027 over untouched snow and quiet pastel cottages.\n\nSlow living is choosing presence on day one so the rest of January does not start in burnout.",
+      "audio_track": "midday_pause.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot2_jan01_sunrise_pastel_reel.mp4",
+        "preview_jpg": "rendered/slot2_jan01_sunrise_pastel_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 3,
+      "id": "slot3_jan01_gentle_2027_carousel",
+      "scheduled_local": "2027-01-01T14:30:00-04:00",
+      "format": "carousel_4x5",
+      "visual_type": "carousel_solid_cover",
+      "pillar": "Anti-Hustle New Year Intentions (Saves)",
+      "is_ai_generated": true,
+      "slides": [
+        {
+          "slide_num": 1,
+          "solid_bg": "#CFC1AE",
+          "solid_bg_bottom": "#C3B4A0",
+          "eyebrow": "GENTLE NEW YEAR",
+          "lines": [
+            "4 calm intentions",
+            "for 2027 instead of",
+            "strict resolutions"
+          ],
+          "footer": "swipe slowly  →"
+        },
+        {
+          "slide_num": 2,
+          "solid_bg": "#CBBCA8",
+          "solid_bg_bottom": "#BFAF9A",
+          "eyebrow": "01 / 04",
+          "lines": [
+            "protect the first ten",
+            "minutes of your morning",
+            "before opening any app."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 3,
+          "solid_bg": "#C7B8A3",
+          "solid_bg_bottom": "#BBAA95",
+          "eyebrow": "02 / 04",
+          "lines": [
+            "choose steady small steps",
+            "over bursts of exhaustion."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 4,
+          "solid_bg": "#C3B49F",
+          "solid_bg_bottom": "#B7A690",
+          "eyebrow": "03 / 04",
+          "lines": [
+            "say yes only when",
+            "your body feels calm",
+            "saying yes."
+          ],
+          "footer": "@stillnote.daily"
+        },
+        {
+          "slide_num": 5,
+          "solid_bg": "#BEB09A",
+          "solid_bg_bottom": "#B1A18B",
+          "eyebrow": "04 / 04",
+          "lines": [
+            "let peace be the standard,",
+            "not the afterthought."
+          ],
+          "footer": "save for 2027  ·  @stillnote.daily"
+        }
+      ],
+      "caption": "Strict resolutions break the moment life gets human. Gentle intentions stay with you all year.\n\nSave this calm New Year guide to come back to whenever January starts feeling noisy.",
+      "rendered_files": {
+        "slides": [
+          "rendered/slot3_jan01_gentle_2027_carousel/slide_01.jpg",
+          "rendered/slot3_jan01_gentle_2027_carousel/slide_02.jpg",
+          "rendered/slot3_jan01_gentle_2027_carousel/slide_03.jpg",
+          "rendered/slot3_jan01_gentle_2027_carousel/slide_04.jpg",
+          "rendered/slot3_jan01_gentle_2027_carousel/slide_05.jpg"
+        ],
+        "cover_jpg": "rendered/slot3_jan01_gentle_2027_carousel/slide_01.jpg"
+      }
+    },
+    {
+      "slot": 4,
+      "id": "slot4_jan01_blank_journal_reel",
+      "scheduled_local": "2027-01-01T17:30:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "b_roll_image",
+      "pillar": "Blank Page Stillness",
+      "is_ai_generated": true,
+      "raw_image": "raw/slot4_fresh_blank_journal.jpg",
+      "motion_effect": "warm_glow",
+      "text_anchor_y": 0.42,
+      "scrim_strength": 0.34,
+      "eyebrow": "NEW CHAPTER",
+      "lines": [
+        "you do not have to",
+        "fill the blank page today.",
+        "",
+        "just enjoy the quiet",
+        "of a fresh beginning."
+      ],
+      "caption": "Warm sunlight on an open page and a whole year unfolding without hurry.\n\nLet your nervous system start 2027 feeling rested, clear, and unpressured.",
+      "audio_track": "golden_hour.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot4_jan01_blank_journal_reel.mp4",
+        "preview_jpg": "rendered/slot4_jan01_blank_journal_reel_preview.jpg"
+      }
+    },
+    {
+      "slot": 5,
+      "id": "slot5_jan01_night_card",
+      "scheduled_local": "2027-01-01T21:00:00-04:00",
+      "format": "reel_9x16",
+      "visual_type": "solid_minimalist_card",
+      "pillar": "First Night of 2027",
+      "is_ai_generated": true,
+      "solid_bg": "#B9A995",
+      "solid_bg_bottom": "#AA9984",
+      "text_anchor_y": 0.45,
+      "scrim_strength": 0.0,
+      "eyebrow": "FIRST NIGHT OF 2027",
+      "lines": [
+        "day one is already",
+        "a good day if you",
+        "end it feeling calm."
+      ],
+      "caption": "No scorecard needed on January 1st. Breathe slowly and rest deeply tonight.",
+      "audio_track": "evening_stillness.m4a",
+      "rendered_files": {
+        "video_mp4": "rendered/slot5_jan01_night_card.mp4",
+        "preview_jpg": "rendered/slot5_jan01_night_card_preview.jpg"
+      }
+    }
+  ]
+}
