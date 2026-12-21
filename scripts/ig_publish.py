@@ -60,7 +60,7 @@ def get_ig_user_id(_token: str) -> str:
 
 def get_account_info(token: str) -> dict:
     ig_id = get_ig_user_id(token)
-    url = f"{GRAPH_BASE}/{ig_id}?fields=id,username,name,followers_count,media_count"
+    url = f"{GRAPH_BASE}/{ig_id}?fields=id,username,name,biography,followers_count,media_count"
     info = api_request(url, headers={"Authorization": f"Bearer {token}"})
     if info.get("username") != "stillnote.daily":
         raise RuntimeError(f"Safety lock: expected @stillnote.daily, got @{info.get('username')}")
