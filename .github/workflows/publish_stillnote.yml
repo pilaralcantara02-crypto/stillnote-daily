@@ -13,9 +13,9 @@ on:
     - cron: "11,37 18 * * *"
     # 17:30 AST = 21:30 UTC -> pre-wake 21:11 UTC, backup 21:37 UTC
     - cron: "11,37 21 * * *"
-    # 21:00 AST = 01:00 UTC (+1d) -> pre-wake 00:41 UTC, backup 01:07 UTC
+    # 21:00 AST = 01:00 UTC (+1d) -> pre-wake 00:41 UTC + multiple backups past midnight-UTC rush
     - cron: "41 0 * * *"
-    - cron: "7 1 * * *"
+    - cron: "7,23,47 1 * * *"
   workflow_dispatch:
     inputs:
       verify_only:
