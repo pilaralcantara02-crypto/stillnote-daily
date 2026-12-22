@@ -2,9 +2,9 @@
   "batch_id": "2026-12-31",
   "account": "@stillnote.daily",
   "timezone": "America/Moncton",
-  "status": "draft",
-  "approved": false,
-  "approved_at": null,
+  "status": "approved",
+  "approved": true,
+  "approved_at": "2026-12-22T21:18:19.176987+00:00",
   "theme": "New Year's Eve — Closing 2026 Gently",
   "grid_sequence": "Imagen (08:00) -> Fondo liso (11:30) -> Imagen Carrusel (14:30) -> Fondo liso (17:30) -> Imagen (21:00)",
   "items": [

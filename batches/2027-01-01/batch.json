@@ -2,9 +2,9 @@
   "batch_id": "2027-01-01",
   "account": "@stillnote.daily",
   "timezone": "America/Moncton",
-  "status": "draft",
-  "approved": false,
-  "approved_at": null,
+  "status": "approved",
+  "approved": true,
+  "approved_at": "2026-12-22T21:18:19.176987+00:00",
   "theme": "New Year's Day 2027 — A Gentle Beginning",
   "grid_sequence": "Fondo liso (08:00) -> Imagen (11:30) -> Fondo liso Carrusel (14:30) -> Imagen (17:30) -> Fondo liso (21:00)",
   "items": [
