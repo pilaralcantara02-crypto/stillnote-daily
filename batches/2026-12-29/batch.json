@@ -6,7 +6,7 @@
   "approved": true,
   "approved_at": "2026-12-19T15:46:38.820906+00:00",
   "theme": "Letting Go Before the New Year",
-  "grid_sequence": "Imagen (08:00) -> Fondo liso (11:30) -> Imagen Carrusel (14:30) -> Fondo liso (17:30) -> Imagen (21:00)",
+  "grid_sequence": "2 Reels/día: Fondo liso (11:30) -> Imagen (21:00) (Carrusel pausado)",
   "items": [
     {
       "slot": 1,
@@ -31,7 +31,9 @@
       "rendered_files": {
         "video_mp4": "rendered/slot1_dec29_pastel_cottages_reel.mp4",
         "preview_jpg": "rendered/slot1_dec29_pastel_cottages_reel_preview.jpg"
-      }
+      },
+      "published_media_id": "SKIPPED_CADENCE_2_REELS",
+      "skipped_reason": "optimized_to_2_reels_per_day_strict_alternation"
     },
     {
       "slot": 2,
@@ -58,7 +60,9 @@
       "rendered_files": {
         "video_mp4": "rendered/slot2_dec29_release_card.mp4",
         "preview_jpg": "rendered/slot2_dec29_release_card_preview.jpg"
-      }
+      },
+      "published_media_id": "SKIPPED_CADENCE_2_REELS",
+      "skipped_reason": "optimized_to_2_reels_per_day_strict_alternation"
     },
     {
       "slot": 3,
@@ -146,12 +150,14 @@
           "rendered/slot3_dec29_leave_behind_carousel/slide_05.jpg"
         ],
         "cover_jpg": "rendered/slot3_dec29_leave_behind_carousel/slide_01.jpg"
-      }
+      },
+      "published_media_id": "SKIPPED_CAROUSEL_PAUSED",
+      "skipped_reason": "carousels_paused_for_new_account_reel_growth"
     },
     {
       "slot": 4,
       "id": "slot4_dec29_card_reel",
-      "scheduled_local": "2026-12-29T17:30:00-04:00",
+      "scheduled_local": "2026-12-29T11:30:00-04:00",
       "format": "reel_9x16",
       "visual_type": "solid_minimalist_card",
       "pillar": "Quiet Permission",
@@ -168,12 +174,15 @@
         "you carried more than",
         "anyone saw."
       ],
-      "caption": "Unfinished lists are not failures — they are proof you are human.\n\nClose the year with kindness toward yourself instead of self-criticism.\n\nSave this reminder and follow @stillnote.daily for daily calm.",
+      "caption": "Read this before you beat yourself up over an unfinished 2026 list.\n\nYou carried invisible weight this year — quiet worries, emotional labor, tired days where simply showing up took everything you had. That counts more than any checklist.\n\nTell me in one word: what are you finally forgiving yourself for before the year ends?\n\nFollow @stillnote.daily for calm daily reminders.",
       "audio_track": "golden_hour.m4a",
       "rendered_files": {
         "video_mp4": "rendered/slot4_dec29_card_reel.mp4",
         "preview_jpg": "rendered/slot4_dec29_card_reel_preview.jpg"
-      }
+      },
+      "cta_prompt": "read the caption  ↓",
+      "staged_reveal": true,
+      "duration": 6.5
     },
     {
       "slot": 5,
@@ -195,12 +204,15 @@
         "read two calm pages",
         "and let the day close."
       ],
-      "caption": "Your nervous system remembers how you end each night.\n\nTrade the last ten minutes of scrolling for warm light, a quiet room, and real rest.\n\nFollow @stillnote.daily for gentle slow-living notes.",
+      "caption": "Your mind does not need another hour of bright screens to recover from today.\n\nWarm lamp on, phone across the room, two calm pages, and an honest night of rest. Small evening rituals change how the whole next morning feels.\n\nSend this to the friend who stays up scrolling past midnight.\n\nFollow @stillnote.daily for your nightly quiet pause.",
       "audio_track": "evening_stillness.m4a",
       "rendered_files": {
         "video_mp4": "rendered/slot5_dec29_lamp_night_reel.mp4",
         "preview_jpg": "rendered/slot5_dec29_lamp_night_reel_preview.jpg"
-      }
+      },
+      "cta_prompt": "save for tonight's wind-down",
+      "staged_reveal": true,
+      "duration": 6.5
     }
   ]
 }

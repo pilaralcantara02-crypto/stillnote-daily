@@ -6,12 +6,12 @@
   "approved": true,
   "approved_at": "2026-12-22T21:18:19.176987+00:00",
   "theme": "Sunday Reset Before Routine Returns",
-  "grid_sequence": "Fondo liso (08:00) -> Imagen (11:30) -> Fondo liso Carrusel (14:30) -> Imagen (17:30) -> Fondo liso (21:00)",
+  "grid_sequence": "2 Reels/día: Fondo liso (11:30) -> Imagen (21:00) (Carrusel pausado)",
   "items": [
     {
       "slot": 1,
       "id": "slot1_jan03_sunday_card",
-      "scheduled_local": "2027-01-03T08:00:00-04:00",
+      "scheduled_local": "2027-01-03T11:30:00-04:00",
       "format": "reel_9x16",
       "visual_type": "solid_minimalist_card",
       "pillar": "Sunday Ease",
@@ -27,19 +27,22 @@
         "",
         "today still belongs to you."
       ],
-      "caption": "Sunday scaries love to steal the quiet hours you still have left.\n\nStay in this morning for a little longer — Monday can wait until Monday arrives.\n\nSend this to someone already thinking about tomorrow's inbox.\n\nFollow @stillnote.daily for calm daily reminders.",
+      "caption": "If your mind is already rehearsing Monday's inbox, come back to this room for a second.\n\nWorrying about tomorrow never makes Monday lighter — it only steals the peace out of today. Breathe in, look around, and let Sunday stay Sunday.\n\nSend this to someone who gets the Sunday scaries — and comment 🤍 if you caught yourself overthinking.\n\nFollow @stillnote.daily for weekly nervous system resets.",
       "audio_track": "morning_warmth.m4a",
       "rendered_files": {
         "video_mp4": "rendered/slot1_jan03_sunday_card.mp4",
         "preview_jpg": "rendered/slot1_jan03_sunday_card_preview.jpg"
       },
       "festive_sparkles": true,
-      "motion_effect": "sparkle"
+      "motion_effect": "sparkle",
+      "cta_prompt": "send to a friend with sunday scaries",
+      "staged_reveal": true,
+      "duration": 6.5
     },
     {
       "slot": 2,
       "id": "slot2_jan03_forest_bridge_reel",
-      "scheduled_local": "2027-01-03T11:30:00-04:00",
+      "scheduled_local": "2027-01-03T21:00:00-04:00",
       "format": "reel_9x16",
       "visual_type": "b_roll_image",
       "pillar": "Quiet Winter Exterior",
@@ -54,13 +57,16 @@
         "regular life without",
         "returning to old stress."
       ],
-      "caption": "The holidays end, calendars fill up again, and yet you still get to choose your pace.\n\nBring the stillness of this snowy winter week right back into your everyday routine.\n\nFollow @stillnote.daily for a quiet pause every day.",
+      "caption": "Returning to routine tomorrow does not mean returning to the stress you carried last year.\n\nYou can bring structure back into your days while keeping your softer pace, clearer boundaries, and quiet pauses intact.\n\nSave this for tomorrow morning before you open your laptop.\n\nFollow @stillnote.daily for calm daily reminders.",
       "audio_track": "midday_pause.m4a",
       "rendered_files": {
         "video_mp4": "rendered/slot2_jan03_forest_bridge_reel.mp4",
         "preview_jpg": "rendered/slot2_jan03_forest_bridge_reel_preview.jpg"
       },
-      "festive_sparkles": true
+      "festive_sparkles": true,
+      "cta_prompt": "read the caption  ↓",
+      "staged_reveal": true,
+      "duration": 6.5
     },
     {
       "slot": 3,
@@ -145,7 +151,9 @@
           "rendered/slot3_jan03_return_calm_carousel/slide_05.jpg"
         ],
         "cover_jpg": "rendered/slot3_jan03_return_calm_carousel/slide_01.jpg"
-      }
+      },
+      "published_media_id": "SKIPPED_CAROUSEL_PAUSED",
+      "skipped_reason": "carousels_paused_for_new_account_reel_growth"
     },
     {
       "slot": 4,
@@ -171,7 +179,9 @@
         "video_mp4": "rendered/slot4_jan03_golden_table_reel.mp4",
         "preview_jpg": "rendered/slot4_jan03_golden_table_reel_preview.jpg"
       },
-      "festive_sparkles": true
+      "festive_sparkles": true,
+      "published_media_id": "SKIPPED_CADENCE_2_REELS",
+      "skipped_reason": "optimized_to_2_reels_per_day_strict_alternation"
     },
     {
       "slot": 5,
@@ -199,7 +209,9 @@
         "preview_jpg": "rendered/slot5_jan03_night_card_preview.jpg"
       },
       "festive_sparkles": true,
-      "motion_effect": "sparkle"
+      "motion_effect": "sparkle",
+      "published_media_id": "SKIPPED_CADENCE_2_REELS",
+      "skipped_reason": "optimized_to_2_reels_per_day_strict_alternation"
     }
   ]
 }

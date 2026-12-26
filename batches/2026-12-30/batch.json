@@ -6,12 +6,12 @@
   "approved": true,
   "approved_at": "2026-12-19T15:46:38.820906+00:00",
   "theme": "Quiet Gratitude for 2026",
-  "grid_sequence": "Fondo liso (08:00) -> Imagen (11:30) -> Fondo liso Carrusel (14:30) -> Imagen (17:30) -> Fondo liso (21:00)",
+  "grid_sequence": "2 Reels/día: Fondo liso (11:30) -> Imagen (21:00) (Carrusel pausado)",
   "items": [
     {
       "slot": 1,
       "id": "slot1_dec30_gratitude_card",
-      "scheduled_local": "2026-12-30T08:00:00-04:00",
+      "scheduled_local": "2026-12-30T11:30:00-04:00",
       "format": "reel_9x16",
       "visual_type": "solid_minimalist_card",
       "pillar": "Quiet Gratitude (DM Sends)",
@@ -26,17 +26,20 @@
         "that kept you steady",
         "all year long."
       ],
-      "caption": "It is rarely the grand moments that hold us together.\n\nIt is the warm coffee, the quiet drive, the friend who checked in, and the ordinary mornings that felt safe. Gratitude does not need to be dramatic to be deep.\n\nFollow @stillnote.daily for calm daily reminders.",
+      "caption": "Everyone remembers the loud milestones, but it was the quiet ordinary days that carried you through 2026.\n\nThe warm morning mugs, the long walks, the calm conversations, the evenings when you finally exhaled.\n\nComment one small, ordinary thing you are grateful for this year 🤍\n\nFollow @stillnote.daily for mindful slow-living notes.",
       "audio_track": "morning_warmth.m4a",
       "rendered_files": {
         "video_mp4": "rendered/slot1_dec30_gratitude_card.mp4",
         "preview_jpg": "rendered/slot1_dec30_gratitude_card_preview.jpg"
-      }
+      },
+      "cta_prompt": "comment one small thing from 2026",
+      "staged_reveal": true,
+      "duration": 6.5
     },
     {
       "slot": 2,
       "id": "slot2_dec30_snowy_bridge_reel",
-      "scheduled_local": "2026-12-30T11:30:00-04:00",
+      "scheduled_local": "2026-12-30T21:00:00-04:00",
       "format": "reel_9x16",
       "visual_type": "b_roll_image",
       "pillar": "Winter Transition Exterior",
@@ -53,12 +56,15 @@
         "what is meant for you",
         "will meet you in peace."
       ],
-      "caption": "One day left before New Year's Eve, and there is no prize for arriving exhausted.\n\nWalk across the bridge into 2027 slowly, grounded, and clear about what protects your calm.\n\nFollow @stillnote.daily for a quiet pause every day.",
+      "caption": "You do not have to chase what is already meant for your next chapter.\n\nCross into 2027 unhurried, grounded, and clear. What is aligned with your life will never require you to abandon your peace to hold onto it.\n\nSave this as your quiet intention for the new year — and send it to someone stepping into a fresh chapter.\n\nFollow @stillnote.daily for calm daily reminders.",
       "audio_track": "midday_pause.m4a",
       "rendered_files": {
         "video_mp4": "rendered/slot2_dec30_snowy_bridge_reel.mp4",
         "preview_jpg": "rendered/slot2_dec30_snowy_bridge_reel_preview.jpg"
-      }
+      },
+      "cta_prompt": "read the caption  ↓",
+      "staged_reveal": true,
+      "duration": 6.5
     },
     {
       "slot": 3,
@@ -139,7 +145,9 @@
           "rendered/slot3_dec30_carry_forward_carousel/slide_05.jpg"
         ],
         "cover_jpg": "rendered/slot3_dec30_carry_forward_carousel/slide_01.jpg"
-      }
+      },
+      "published_media_id": "SKIPPED_CAROUSEL_PAUSED",
+      "skipped_reason": "carousels_paused_for_new_account_reel_growth"
     },
     {
       "slot": 4,
@@ -164,7 +172,9 @@
       "rendered_files": {
         "video_mp4": "rendered/slot4_dec30_twilight_tea_reel.mp4",
         "preview_jpg": "rendered/slot4_dec30_twilight_tea_reel_preview.jpg"
-      }
+      },
+      "published_media_id": "SKIPPED_CADENCE_2_REELS",
+      "skipped_reason": "optimized_to_2_reels_per_day_strict_alternation"
     },
     {
       "slot": 5,
@@ -190,7 +200,9 @@
       "rendered_files": {
         "video_mp4": "rendered/slot5_dec30_night_card.mp4",
         "preview_jpg": "rendered/slot5_dec30_night_card_preview.jpg"
-      }
+      },
+      "published_media_id": "SKIPPED_CADENCE_2_REELS",
+      "skipped_reason": "optimized_to_2_reels_per_day_strict_alternation"
     }
   ]
 }

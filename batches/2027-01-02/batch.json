@@ -6,12 +6,12 @@
   "approved": true,
   "approved_at": "2026-12-22T21:18:19.176987+00:00",
   "theme": "Slow First Weekend of 2027",
-  "grid_sequence": "Imagen (08:00) -> Fondo liso (11:30) -> Imagen Carrusel (14:30) -> Fondo liso (17:30) -> Imagen (21:00)",
+  "grid_sequence": "2 Reels/día: Fondo liso (11:30) -> Imagen (21:00) (Carrusel pausado)",
   "items": [
     {
       "slot": 1,
       "id": "slot1_jan02_lake_dock_reel",
-      "scheduled_local": "2027-01-02T08:00:00-04:00",
+      "scheduled_local": "2027-01-02T21:00:00-04:00",
       "format": "reel_9x16",
       "visual_type": "b_roll_image",
       "pillar": "Quiet January Morning",
@@ -28,13 +28,16 @@
         "slow seasons are",
         "part of growing."
       ],
-      "caption": "Even nature does not bloom in January — it rests, restores, and gathers quiet strength.\n\nGive yourself that same grace this winter morning.\n\nFollow @stillnote.daily for gentle slow-living notes.",
+      "caption": "Nothing in nature blooms all twelve months of the year — yet we expect ourselves to.\n\nWinter is not wasted time. Quiet seasons are where roots deepen, clarity returns, and your energy gathers for what comes next.\n\nSend this to someone who feels guilty for moving slower this winter.\n\nFollow @stillnote.daily for calm daily reminders.",
       "audio_track": "morning_warmth.m4a",
       "rendered_files": {
         "video_mp4": "rendered/slot1_jan02_lake_dock_reel.mp4",
         "preview_jpg": "rendered/slot1_jan02_lake_dock_reel_preview.jpg"
       },
-      "festive_sparkles": true
+      "festive_sparkles": true,
+      "cta_prompt": "save for a quiet january day",
+      "staged_reveal": true,
+      "duration": 6.5
     },
     {
       "slot": 2,
@@ -56,14 +59,17 @@
         "it is one you actually",
         "get to feel."
       ],
-      "caption": "When you stop sprinting from task to task, ordinary Saturdays start feeling vivid again.\n\nSend this to someone building a slower, calmer 2027.\n\nFollow @stillnote.daily for calm daily reminders.",
+      "caption": "We were taught to confuse busyness with aliveness.\n\nSlowing down does not shrink your life — it widens it. It gives you back the taste of your morning coffee, the warmth of the people across the table, and the quiet clarity to hear yourself think.\n\nComment SLOW if this is the energy you are keeping in 2027 🤍\n\nFollow @stillnote.daily for your daily quiet pause.",
       "audio_track": "midday_pause.m4a",
       "rendered_files": {
         "video_mp4": "rendered/slot2_jan02_truth_card.mp4",
         "preview_jpg": "rendered/slot2_jan02_truth_card_preview.jpg"
       },
       "festive_sparkles": true,
-      "motion_effect": "sparkle"
+      "motion_effect": "sparkle",
+      "cta_prompt": "read the caption  ↓",
+      "staged_reveal": true,
+      "duration": 6.5
     },
     {
       "slot": 3,
@@ -152,7 +158,9 @@
           "rendered/slot3_jan02_january_habits_carousel/slide_05.jpg"
         ],
         "cover_jpg": "rendered/slot3_jan02_january_habits_carousel/slide_01.jpg"
-      }
+      },
+      "published_media_id": "SKIPPED_CAROUSEL_PAUSED",
+      "skipped_reason": "carousels_paused_for_new_account_reel_growth"
     },
     {
       "slot": 4,
@@ -180,7 +188,9 @@
         "preview_jpg": "rendered/slot4_jan02_pause_card_preview.jpg"
       },
       "festive_sparkles": true,
-      "motion_effect": "sparkle"
+      "motion_effect": "sparkle",
+      "published_media_id": "SKIPPED_CADENCE_2_REELS",
+      "skipped_reason": "optimized_to_2_reels_per_day_strict_alternation"
     },
     {
       "slot": 5,
@@ -207,7 +217,9 @@
         "video_mp4": "rendered/slot5_jan02_lamp_night_reel.mp4",
         "preview_jpg": "rendered/slot5_jan02_lamp_night_reel_preview.jpg"
       },
-      "festive_sparkles": true
+      "festive_sparkles": true,
+      "published_media_id": "SKIPPED_CADENCE_2_REELS",
+      "skipped_reason": "optimized_to_2_reels_per_day_strict_alternation"
     }
   ]
 }
