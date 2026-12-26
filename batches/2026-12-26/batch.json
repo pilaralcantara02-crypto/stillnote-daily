@@ -32,7 +32,9 @@
       "rendered_files": {
         "video_mp4": "rendered/slot1_dec26_exhale_card.mp4",
         "preview_jpg": "rendered/slot1_dec26_exhale_card_preview.jpg"
-      }
+      },
+      "published_media_id": "SKIPPED_COOLDOWN",
+      "skipped_reason": "meta_2207051_cooldown_resume_at_1130_ast"
     },
     {
       "slot": 2,

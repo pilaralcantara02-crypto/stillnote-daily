@@ -86,7 +86,7 @@ jobs:
           done
 
       - name: Persist published media IDs
-        if: ${{ inputs.verify_only != true }}
+        if: ${{ always() && inputs.verify_only != true }}
         run: |
           if ! git diff --quiet batches/; then
             git config user.name "stillnote-bot"
